@@ -10,6 +10,7 @@ in
       core = {
         autocrlf = "input";
         editor = "vim";
+        hooksPath = ".githooks";
         ignorecase = false;
       };
       init = {
