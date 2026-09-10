@@ -106,6 +106,7 @@ in
       packages = otherPackages ++ customPackages;
       sessionPath = [
         "$HOME/${npmGlobalDirectoryPath}/bin"
+        "$HOME/.local/bin"
       ];
       sessionVariables = {
         DIRENV_WARN_TIMEOUT = "30s";
