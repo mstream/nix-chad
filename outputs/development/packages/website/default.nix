@@ -1,8 +1,9 @@
 { docs, pkgs, ... }:
 pkgs.stdenv.mkDerivation {
   nativeBuildInputs = with pkgs; [
+    cacert
     mdbook
-    mdbook-linkcheck
+    mdbook-linkcheck2
     mdbook-mermaid
     mdbook-toc
   ];

@@ -10,6 +10,7 @@ in
       core = {
         autocrlf = "input";
         editor = "vim";
+        hooksPath = ".githooks";
         ignorecase = false;
       };
       init = {
@@ -38,7 +39,7 @@ in
       {
         condition = "hasconfig:remote.*.url:${repositoryUrl}";
         contents = {
-          core.sshCommand = "ssh -i ${sshKeyPath}";
+          core.sshCommand = "ssh -o IdentitiesOnly=yes -i ${sshKeyPath}";
           user.email = userEmail;
         };
       }

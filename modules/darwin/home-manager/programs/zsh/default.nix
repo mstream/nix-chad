@@ -1,5 +1,6 @@
 {
   chadLib,
+  config,
   osConfig,
   ...
 }:
@@ -42,12 +43,22 @@ in
       enable = true;
     };
     cdpath = [ ];
-    completionInit = "autoload -U compinit && compinit";
+    completionInit = ''
+      autoload -Uz compinit && compinit
+      autoload -Uz bashcompinit && bashcompinit
+      source <(dhall --bash-completion-script dhall)
+    '';
     dirHashes = { };
     enable = true;
     enableCompletion = true;
     envExtra = ''
       ${defaultEnvText}
+      # Nested non-login shells (Zellij panes) inherit __HM_SESS_VARS_SOURCED
+      # from the parent and would otherwise skip home.sessionPath. Re-apply
+      # here so every zsh gets those dirs, not only a fresh login shell.
+      unset __HM_SESS_VARS_SOURCED
+      . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
+      typeset -gU path
     '';
     history = {
       append = true;
@@ -113,6 +124,7 @@ in
         "git"
         "node"
         "docker"
+        "python"
       ];
       prompt = {
         pwdLength = "short";
@@ -127,7 +139,11 @@ in
         safeOps = true;
       };
     };
-    profileExtra = "";
+    profileExtra = ''
+      # Re-apply after /etc/zprofile's path_helper, which rebuilds PATH.
+      unset __HM_SESS_VARS_SOURCED
+      . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
+    '';
     sessionVariables = { };
     shellAliases =
       if cfg.terminal.abbreviations.enable then abbreviations else { };
