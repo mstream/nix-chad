@@ -13,21 +13,20 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
-        <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="highlight-css" href="highlight.css">
-        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
-        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
 
@@ -37,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex.js";
+            window.path_to_searchindex_js = "searchindex-480b570d.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc.js"></script>
+        <script src="toc-01e28da8.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -54,7 +53,7 @@
             </div>
         </div>
     </div>
-    <div id="body-container">
+    <div id="mdbook-body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
@@ -83,12 +82,12 @@
             html.classList.add("js");
         </script>
 
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
             let sidebar = null;
-            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
@@ -103,39 +102,39 @@
             }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
                 <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
             </noscript>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <div id="page-wrapper" class="page-wrapper">
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
             <div class="page">
-                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
                         </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
                         </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
                         </button>
                     </div>
 
@@ -143,43 +142,43 @@
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
 
                     </div>
                 </div>
 
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
                         <div class="search-wrapper">
-                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
                             <div class="spinner-wrapper">
-                                <i class="fa fa-spinner fa-spin"></i>
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
                             </div>
                         </div>
                     </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
                         </ul>
                     </div>
                 </div>
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
                         link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
                     });
                 </script>
 
-                <div id="content" class="content">
+                <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="nix-chad"><a class="header" href="#nix-chad">Nix Chad</a></h1>
-<p><a href="https://mstream.github.io/nix-chad/"><img src="https://img.shields.io/badge/github%20pages-121013?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Project Website" /></a></p>
-<hr />
-<p><img src="./assets/nix-chad.png" alt="nix-chad logo" /></p>
+<p><a href="https://mstream.github.io/nix-chad/"><img src="https://img.shields.io/badge/github%20pages-121013?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Project Website"></a></p>
+<hr>
+<p><img src="assets/nix-chad.png" alt="nix-chad logo"></p>
 <p>An opinionated macOS setup focused on software development.</p>
 <h2 id="features"><a class="header" href="#features">Features</a></h2>
 <h3 id="firefox"><a class="header" href="#firefox">Firefox</a></h3>
@@ -188,8 +187,13 @@
 appears.</p>
 <h3 id="neovim"><a class="header" href="#neovim">Neovim</a></h3>
 <h4 id="programmingconfiguration-languages-support"><a class="header" href="#programmingconfiguration-languages-support">programming/configuration languages support</a></h4>
-<p><img src="./assets/nvim-dhall-example.png" alt="nvim dhall example screenshot" /></p>
-<div class="table-wrapper"><table><thead><tr><th style="text-align: left">language</th><th style="text-align: center">actions</th><th style="text-align: center">completion</th><th style="text-align: center">diagnostics</th><th style="text-align: center">formatting</th><th style="text-align: center">highlighting</th></tr></thead><tbody>
+<p><img src="assets/nvim-dhall-example.png" alt="nvim dhall example screenshot"></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">language</th><th style="text-align: center">actions</th><th style="text-align: center">completion</th><th style="text-align: center">diagnostics</th><th style="text-align: center">formatting</th><th style="text-align: center">highlighting</th></tr>
+</thead>
+<tbody>
 <tr><td style="text-align: left">bash</td><td style="text-align: center">☒</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td></tr>
 <tr><td style="text-align: left">dhall</td><td style="text-align: center">☒</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td></tr>
 <tr><td style="text-align: left">docker</td><td style="text-align: center">☒</td><td style="text-align: center">☒</td><td style="text-align: center">☑</td><td style="text-align: center">☒</td><td style="text-align: center">☑</td></tr>
@@ -205,7 +209,8 @@ appears.</p>
 <tr><td style="text-align: left">python</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td></tr>
 <tr><td style="text-align: left">typescript</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td></tr>
 <tr><td style="text-align: left">yaml</td><td style="text-align: center">☑</td><td style="text-align: center">☒</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td><td style="text-align: center">☑</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
 <h4 id="discoverable-key-mappings-1"><a class="header" href="#discoverable-key-mappings-1">discoverable key mappings</a></h4>
 <p>After pressing <code>\</code> key a window enumerating all key mappings appears.
@@ -259,14 +264,17 @@ it is highly recommended to:</strong></p>
 <p>To stay up-to-date witch changes to Nix Chad, run periodically:</p>
 <pre><code class="language-bash">nix flake update
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><h2 id="chadbrowserbookmarks"><a class="header" href="#chadbrowserbookmarks">chad.browser.bookmarks</a></h2>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="options"><a href="#options" class="header">Options</a></h1>
+<h2 id="chadbrowserbookmarks"><a class="header" href="#chadbrowserbookmarks">chad.browser.bookmarks</a></h2>
 <p>Browser bookmarks.</p>
 <p><em>Type:</em>
 (list of ((bookmark submodule) or (directory submodule))) or (attribute set of ((bookmark submodule) or (directory submodule))) convertible to it</p>
-<p><em>Default:</em>
-<code>[ ]</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>[
+<pre><code class="language-nix">[
   {
     bookmarks = [
       {
@@ -295,10 +303,11 @@ it is highly recommended to:</strong></p>
 <p>Additional Firefox extensions to be installed for the user.</p>
 <p><em>Type:</em>
 null or (function that evaluates to a(n) list of package)</p>
-<p><em>Default:</em>
-<code>null</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>exts: with exts; [ grammarly ];
+<pre><code class="language-nix">exts: with exts; [ grammarly ];
 
 </code></pre>
 <p><em>Declared by:</em></p>
@@ -309,8 +318,9 @@ null or (function that evaluates to a(n) list of package)</p>
 <p>Ideal maximum document’s width measured in number of characters.</p>
 <p><em>Type:</em>
 signed integer</p>
-<p><em>Default:</em>
-<code>72</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">72
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -320,8 +330,9 @@ signed integer</p>
 with more robust alternative.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>false</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -330,8 +341,9 @@ boolean</p>
 <p>close the current buffer</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"bc"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"bc"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -340,8 +352,9 @@ string</p>
 <p>add at the end of line</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"lA"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"lA"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -350,8 +363,9 @@ string</p>
 <p>add line above</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"lO"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"lO"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -360,8 +374,9 @@ string</p>
 <p>add line below</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"lo"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"lo"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -370,8 +385,9 @@ string</p>
 <p>block operator-pending</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"b"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"b"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -380,8 +396,9 @@ string</p>
 <p>line operator-pending</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"l"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"l"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -390,8 +407,9 @@ string</p>
 <p>toggle block</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"tb"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"tb"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -400,8 +418,9 @@ string</p>
 <p>toggle line</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"tl"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"tl"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -410,8 +429,9 @@ string</p>
 <p>toggle diagnostics window</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"x"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"x"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -420,8 +440,9 @@ string</p>
 <p>code definitions</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"cd"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"cd"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -430,8 +451,9 @@ string</p>
 <p>code implementations</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"ci"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"ci"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -440,8 +462,9 @@ string</p>
 <p>code references</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"cr"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"cr"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -450,8 +473,9 @@ string</p>
 <p>code type definitions</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"ct"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"ct"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -460,8 +484,9 @@ string</p>
 <p>files</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"f"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"f"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -470,8 +495,9 @@ string</p>
 <p>Git branches</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"gb"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"gb"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -480,8 +506,9 @@ string</p>
 <p>Git commits</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"gc"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"gc"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -490,8 +517,9 @@ string</p>
 <p>Git local changes</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"gl"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"gl"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -500,8 +528,9 @@ string</p>
 <p>Git stashed changes</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"gs"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"gs"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -510,8 +539,9 @@ string</p>
 <p>implementations</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"i"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"i"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -520,8 +550,9 @@ string</p>
 <p>Vim buffers</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"vb"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"vb"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -530,8 +561,9 @@ string</p>
 <p>Vim commands</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"vc"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"vc"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -540,8 +572,9 @@ string</p>
 <p>Vim help topics</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"vh"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"vh"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -550,8 +583,9 @@ string</p>
 <p>words across files</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"w"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"w"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -560,8 +594,9 @@ string</p>
 <p>declaration</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"D"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"D"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -570,8 +605,9 @@ string</p>
 <p>definition</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"d"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"d"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -580,8 +616,9 @@ string</p>
 <p>implementation</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"i"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"i"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -590,8 +627,9 @@ string</p>
 <p>next problem</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"]"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"]"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -600,8 +638,9 @@ string</p>
 <p>previous problem</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"["</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"["
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -610,8 +649,9 @@ string</p>
 <p>action</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"a"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"a"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -620,8 +660,9 @@ string</p>
 <p>format</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"f"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"f"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -630,8 +671,9 @@ string</p>
 <p>name</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"n"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"n"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -640,8 +682,9 @@ string</p>
 <p>decrement selection</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"d"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"d"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -650,8 +693,9 @@ string</p>
 <p>increment selection</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"i"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"i"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -660,8 +704,9 @@ string</p>
 <p>initialize selection</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"s"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"s"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -670,8 +715,9 @@ string</p>
 <p>Cancel current selection or mode</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;ESC&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;ESC&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -680,8 +726,9 @@ string</p>
 <p>Confirm current selection</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;CR&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;CR&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -690,8 +737,9 @@ string</p>
 <p>Move to window on the bottom</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-j&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-j&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -700,8 +748,9 @@ string</p>
 <p>Move to window on the left</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-h&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-h&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -710,8 +759,9 @@ string</p>
 <p>Move to window on the right</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-l&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-l&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -720,8 +770,9 @@ string</p>
 <p>Move to window on the top</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-k&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-k&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -730,8 +781,9 @@ string</p>
 <p>Scroll content down (half a page)</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-d&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-d&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -740,8 +792,9 @@ string</p>
 <p>Scroll content down (full page)</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-f&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-f&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -750,8 +803,9 @@ string</p>
 <p>Scroll content up (half a page)</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-u&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-u&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -760,8 +814,9 @@ string</p>
 <p>Scroll content up (full page)</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-b&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-b&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -770,8 +825,9 @@ string</p>
 <p>Select next item on a list</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-n&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-n&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -780,8 +836,9 @@ string</p>
 <p>Select previous item on a list</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;C-p&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;C-p&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -790,8 +847,9 @@ string</p>
 <p>Show key mappings</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"\\"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"\\"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -800,8 +858,9 @@ string</p>
 <p>Show information about the symbol under the cursor</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"K"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"K"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -810,8 +869,9 @@ string</p>
 <p>switch to next tab</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;TAB&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;TAB&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -820,8 +880,9 @@ string</p>
 <p>switch to previous tab</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>"&lt;S-TAB&gt;"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"&lt;S-TAB&gt;"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -831,8 +892,9 @@ string</p>
 Relative: line numbers counted from the current cursor position</p>
 <p><em>Type:</em>
 one of “absolute”, “relative”</p>
-<p><em>Default:</em>
-<code>"relative"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">"relative"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -841,8 +903,9 @@ one of “absolute”, “relative”</p>
 <p>Tabulation width measured in number of characters.</p>
 <p><em>Type:</em>
 signed integer</p>
-<p><em>Default:</em>
-<code>2</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">2
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
@@ -851,10 +914,11 @@ signed integer</p>
 <p>Additional nixpkgs packages to be accessible for the user.</p>
 <p><em>Type:</em>
 null or (function that evaluates to a(n) list of package)</p>
-<p><em>Default:</em>
-<code>null</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>pkgs: with pkgs; [ cowsay ];
+<pre><code class="language-nix">pkgs: with pkgs; [ cowsay ];
 
 </code></pre>
 <p><em>Declared by:</em></p>
@@ -865,10 +929,12 @@ null or (function that evaluates to a(n) list of package)</p>
 <p>A desired font size in tools that have means to set it fixed.</p>
 <p><em>Type:</em>
 signed integer</p>
-<p><em>Default:</em>
-<code>12</code></p>
-<p><em>Example:</em>
-<code>16</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">12
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">16
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad">&lt;nix-chad/modules/darwin/chad&gt;</a></li>
@@ -877,10 +943,11 @@ signed integer</p>
 <p>Alternative Git identities for selected repositories.</p>
 <p><em>Type:</em>
 list of (submodule)</p>
-<p><em>Default:</em>
-<code>[ ]</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>[
+<pre><code class="language-nix">[
   {
     repositoryUrl = "git@github.com:somecompany/**";
     sshKeyPath = "~/.ssh/work_id_rsa";
@@ -923,10 +990,12 @@ The key is not part of this repository and has to be provided
 manually.</p>
 <p><em>Type:</em>
 null or string</p>
-<p><em>Default:</em>
-<code>null</code></p>
-<p><em>Example:</em>
-<code>"BE318F09150F6CB0724FFEC0319EE1D7FC029354"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">null
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">"BE318F09150F6CB0724FFEC0319EE1D7FC029354"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/gpg.nix">&lt;nix-chad/modules/darwin/chad/gpg.nix&gt;</a></li>
@@ -935,8 +1004,9 @@ null or string</p>
 <p>Should be enabled when the switch is run for the first time</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>false</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad">&lt;nix-chad/modules/darwin/chad&gt;</a></li>
@@ -945,8 +1015,9 @@ boolean</p>
 <p>Holding keys does not make characters being typed repeatedly.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>true</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/keyboard.nix">&lt;nix-chad/modules/darwin/chad/keyboard.nix&gt;</a></li>
@@ -955,8 +1026,9 @@ boolean</p>
 <p>Treat Caps Lock key as Escape key.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>true</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/keyboard.nix">&lt;nix-chad/modules/darwin/chad/keyboard.nix&gt;</a></li>
@@ -965,8 +1037,9 @@ boolean</p>
 <p>Treat Left Arrow key as Right Control key.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>false</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/keyboard.nix">&lt;nix-chad/modules/darwin/chad/keyboard.nix&gt;</a></li>
@@ -976,7 +1049,7 @@ boolean</p>
 <p><em>Type:</em>
 attribute set of (submodule) <em>(read only)</em></p>
 <p><em>Default:</em></p>
-<pre><code>{
+<pre><code class="language-nix">{
   screenshot = {
     modifierKeys = [
       "command"
@@ -994,8 +1067,11 @@ attribute set of (submodule) <em>(read only)</em></p>
 <p>A list of modifier keys.</p>
 <p><em>Type:</em>
 list of (one of “command”, “control”, “option”, “shift”) <em>(read only)</em></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>[
+<pre><code class="language-nix">[
   "command"
   "shift"
 ]
@@ -1008,8 +1084,9 @@ list of (one of “command”, “control”, “option”, “shift”) <em>(re
 <p>A non-modifier key.</p>
 <p><em>Type:</em>
 one of “0”, “1”, “2”, “3”, “4”, “5”, “6”, “7”, “8”, “9”, “A”, “B”, “C”, “D”, “E”, “F”, “G”, “H”, “I”, “J”, “K”, “L”, “M”, “N”, “O”, “P”, “Q”, “R”, “S”, “T”, “U”, “V”, “W”, “X”, “Y”, “Z” <em>(read only)</em></p>
-<p><em>Example:</em>
-<code>"S"</code></p>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">"S"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/keyboard.nix">&lt;nix-chad/modules/darwin/chad/keyboard.nix&gt;</a></li>
@@ -1019,8 +1096,9 @@ one of “0”, “1”, “2”, “3”, “4”, “5”, “6”, “7”, �
 Uses own emulation of multiple desktops/spaces.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>false</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/manage-windows.nix">&lt;nix-chad/modules/darwin/chad/manage-windows.nix&gt;</a></li>
@@ -1033,10 +1111,11 @@ It can be figured out using this command:</p>
 </code></pre>
 <p><em>Type:</em>
 list of (submodule)</p>
-<p><em>Default:</em>
-<code>[ ]</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>[
+<pre><code class="language-nix">[
   {
     app = "^Discord$";
     title = ".*Dialog$";
@@ -1051,8 +1130,9 @@ list of (submodule)</p>
 <p>Regex for application name.</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Example:</em>
-<code>"^Discord$"</code></p>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">"^Discord$"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/manage-windows.nix">&lt;nix-chad/modules/darwin/chad/manage-windows.nix&gt;</a></li>
@@ -1061,10 +1141,12 @@ string</p>
 <p>Regex for window title.</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Default:</em>
-<code>".*"</code></p>
-<p><em>Example:</em>
-<code>".*Dialog$"</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">".*"
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">".*Dialog$"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/manage-windows.nix">&lt;nix-chad/modules/darwin/chad/manage-windows.nix&gt;</a></li>
@@ -1073,8 +1155,9 @@ string</p>
 <p>Should content scroll opposite to the swipe/roll direction.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>true</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/mouse.nix">&lt;nix-chad/modules/darwin/chad/mouse.nix&gt;</a></li>
@@ -1083,8 +1166,9 @@ boolean</p>
 <p>Restricts software to Open Source only.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>true</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/software.nix">&lt;nix-chad/modules/darwin/chad/software.nix&gt;</a></li>
@@ -1093,8 +1177,9 @@ boolean</p>
 <p>Enables expandable command abbreviations.</p>
 <p><em>Type:</em>
 boolean</p>
-<p><em>Default:</em>
-<code>true</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
@@ -1105,10 +1190,11 @@ in this option) to abbreviations. Abbreviations are expanded with
 the longer phrase after they are entered.</p>
 <p><em>Type:</em>
 attribute set of string</p>
-<p><em>Default:</em>
-<code>{ }</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>{
+<pre><code class="language-nix">{
   gco = "git checkout";
   l = "less";
 }
@@ -1121,10 +1207,11 @@ attribute set of string</p>
 <p>Additional key bindings for terminal emulator.</p>
 <p><em>Type:</em>
 list of (submodule)</p>
-<p><em>Default:</em>
-<code>[ ]</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>[
+<pre><code class="language-nix">[
   {
     chars = "\\u000c";
     key = "K";
@@ -1164,10 +1251,11 @@ string</p>
 <p>Additional initialization for ZSH sessions.</p>
 <p><em>Type:</em>
 strings concatenated with “\n”</p>
-<p><em>Default:</em>
-<code>""</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">""
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>''
+<pre><code class="language-nix">''
   export VAR1=val1  
   export VAR2=val2
 ''
@@ -1180,8 +1268,9 @@ strings concatenated with “\n”</p>
 <p>User’s e-mail address.</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Example:</em>
-<code>"bob@example.com"</code></p>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">"bob@example.com"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/user.nix">&lt;nix-chad/modules/darwin/chad/user.nix&gt;</a></li>
@@ -1193,10 +1282,11 @@ It is up to the user to provide the contents of these
 directories.</p>
 <p><em>Type:</em>
 list of string</p>
-<p><em>Default:</em>
-<code>[ ]</code></p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
 <p><em>Example:</em></p>
-<pre><code>[
+<pre><code class="language-nix">[
   "Development/exercises"
   "Development/presentations"
   "Development/projects"
@@ -1210,34 +1300,37 @@ list of string</p>
 <p>User’s name.</p>
 <p><em>Type:</em>
 string</p>
-<p><em>Example:</em>
-<code>"bob"</code></p>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">"bob"
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/user.nix">&lt;nix-chad/modules/darwin/chad/user.nix&gt;</a></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><ul>
-<li><a href="keymaps.generated.html#terminal-workspace-zellij">Terminal Workspace (Zellij)</a>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="key-mappings"><a href="#key-mappings" class="header">Key Mappings</a></h1>
 <ul>
-<li><a href="keymaps.generated.html#enter-search">Enter Search</a></li>
-<li><a href="keymaps.generated.html#normal">Normal</a></li>
-<li><a href="keymaps.generated.html#pane">Pane</a></li>
-<li><a href="keymaps.generated.html#scroll">Scroll</a></li>
-<li><a href="keymaps.generated.html#search">Search</a></li>
-<li><a href="keymaps.generated.html#tab">Tab</a></li>
-<li><a href="keymaps.generated.html#shared">Shared</a></li>
+<li><a href="#terminal-workspace-zellij">Terminal Workspace (Zellij)</a>
+<ul>
+<li><a href="#enter-search">Enter Search</a></li>
+<li><a href="#normal">Normal</a></li>
+<li><a href="#pane">Pane</a></li>
+<li><a href="#scroll">Scroll</a></li>
+<li><a href="#search">Search</a></li>
+<li><a href="#tab">Tab</a></li>
+<li><a href="#shared">Shared</a></li>
 </ul>
 </li>
-<li><a href="keymaps.generated.html#editor-neovim">Editor (NeoVim)</a>
+<li><a href="#editor-neovim">Editor (NeoVim)</a>
 <ul>
-<li><a href="keymaps.generated.html#closing-things">Closing things</a></li>
-<li><a href="keymaps.generated.html#commenting-things">Commenting things</a></li>
-<li><a href="keymaps.generated.html#debug-code">Debug code</a></li>
-<li><a href="keymaps.generated.html#finding-things">Finding things</a></li>
-<li><a href="keymaps.generated.html#moving-cursor-to-places">Moving cursor to places</a></li>
-<li><a href="keymaps.generated.html#refactoring-code">Refactoring code</a></li>
-<li><a href="keymaps.generated.html#selecting-text">Selecting text</a></li>
-<li><a href="keymaps.generated.html#miscellaneous">Miscellaneous</a></li>
+<li><a href="#closing-things">Closing things</a></li>
+<li><a href="#commenting-things">Commenting things</a></li>
+<li><a href="#debug-code">Debug code</a></li>
+<li><a href="#finding-things">Finding things</a></li>
+<li><a href="#moving-cursor-to-places">Moving cursor to places</a></li>
+<li><a href="#refactoring-code">Refactoring code</a></li>
+<li><a href="#selecting-text">Selecting text</a></li>
+<li><a href="#miscellaneous">Miscellaneous</a></li>
 </ul>
 </li>
 </ul>
@@ -1352,7 +1445,8 @@ string</p>
 <p>Show information about the symbol under the cursor - K</p>
 <p>switch to next tab - &lt;TAB&gt;</p>
 <p>switch to previous tab - &lt;S-TAB&gt;</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="for-developers"><a class="header" href="#for-developers">For Developers</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="for-developers"><a class="header" href="#for-developers">For Developers</a></h1>
 <h2 id="flake-inputs"><a class="header" href="#flake-inputs">Flake inputs</a></h2>
 <h3 id="choosing-version"><a class="header" href="#choosing-version">Choosing version</a></h3>
 <p>Since this project uses flake-parts partitions module, flake inputs
@@ -1373,48 +1467,50 @@ that they share the same versions, use these rules:</p>
 </ol>
 <h3 id="control-version-of-transitive-dependencies"><a class="header" href="#control-version-of-transitive-dependencies">Control version of transitive dependencies</a></h3>
 <p>For each input of a flake type, identify its dependencies, define them
-as this project's inputs and make them being used by the input with the
+as this project’s inputs and make them being used by the input with the
 help of <code>inputs.{NAME_OF_TRANSITIVE_INPUT}.follows</code> property.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="chad-library"><a class="header" href="#chad-library">Chad Library</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="chad-library"><a class="header" href="#chad-library">Chad Library</a></h1>
 <ul>
 <li>
-<p><a href="for-developers/chad-library/./attrsets.html">attrsets</a></p>
+<p><a href="#sec-functions-library-attrsets">attrsets</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./bash.html">bash</a></p>
+<p><a href="#sec-functions-library-bash">bash</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./constants.html">constants</a></p>
+<p><a href="#sec-functions-library-constants">constants</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./enum.html">enum</a></p>
+<p><a href="#sec-functions-library-enum">enum</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./functions.html">functions</a></p>
+<p><a href="#sec-functions-library-functions">functions</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./kdl.html">kdl</a></p>
+<p><a href="#sec-functions-library-kdl">kdl</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./lists.html">lists</a></p>
+<p><a href="#sec-functions-library-lists">lists</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./lua.html">lua</a></p>
+<p><a href="#sec-functions-library-lua">lua</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./markdown.html">markdown</a></p>
+<p><a href="#sec-functions-library-markdown">markdown</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./nix-cli.html">nixCli</a></p>
+<p><a href="#sec-functions-library-nixCli">nixCli</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./shortcuts.html">shortcuts</a></p>
+<p><a href="#sec-functions-library-shortcuts">shortcuts</a></p>
 </li>
 <li>
-<p><a href="for-developers/chad-library/./strings.html">strings</a></p>
+<p><a href="#sec-functions-library-strings">strings</a></p>
 </li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-attrsets"><a class="header" href="#sec-functions-library-attrsets">attribute sets</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-attrsets"><a class="header" href="#sec-functions-library-attrsets">attribute sets</a></h1>
 <h2 id="function-library-lib.attrsets.generate"><a class="header" href="#function-library-lib.attrsets.generate"><code>lib.attrsets.generate</code></a></h2>
 <p>Generate an attribute set from a list of values</p>
 <h3 id="example"><a class="header" href="#example">Example</a></h3>
@@ -1426,10 +1522,12 @@ help of <code>inputs.{NAME_OF_TRANSITIVE_INPUT}.follows</code> property.</p>
 <pre><code>generate :: [Any] -&gt; (Any -&gt; AttrSet) -&gt; AttrSet
 </code></pre>
 <h3 id="arguments"><a class="header" href="#arguments">Arguments</a></h3>
-<p>values
-: List of values</p>
-<p>generator
-: A function transforming a single value into an attribute set</p>
+<dl>
+<dt id="values"><a class="header" href="#values">values</a></dt>
+<dd>List of values</dd>
+<dt id="generator"><a class="header" href="#generator">generator</a></dt>
+<dd>A function transforming a single value into an attribute set</dd>
+</dl>
 <h2 id="function-library-lib.attrsets.merge"><a class="header" href="#function-library-lib.attrsets.merge"><code>lib.attrsets.merge</code></a></h2>
 <p>Deep merge two attribute sets</p>
 <h3 id="example-1"><a class="header" href="#example-1">Example</a></h3>
@@ -1441,11 +1539,14 @@ help of <code>inputs.{NAME_OF_TRANSITIVE_INPUT}.follows</code> property.</p>
 <pre><code>merge :: AttrSet -&gt; AttrSet -&gt; AttrSet
 </code></pre>
 <h3 id="arguments-1"><a class="header" href="#arguments-1">Arguments</a></h3>
-<p>left
-: Left attribute set</p>
-<p>right
-: Right attribute set</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-bash"><a class="header" href="#sec-functions-library-bash">bash code generation helpers</a></h1>
+<dl>
+<dt id="left"><a class="header" href="#left">left</a></dt>
+<dd>Left attribute set</dd>
+<dt id="right"><a class="header" href="#right">right</a></dt>
+<dd>Right attribute set</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-bash"><a class="header" href="#sec-functions-library-bash">bash code generation helpers</a></h1>
 <h2 id="function-library-lib.bash.catchErrorExec"><a class="header" href="#function-library-lib.bash.catchErrorExec"><code>lib.bash.catchErrorExec</code></a></h2>
 <p>Generate bash code which executes a sequence of commands and
 stores their standard output and return code in cmd_out and
@@ -1459,109 +1560,135 @@ cmd_ret variables.</p>
 <pre><code>catchErrorExec :: [String] -&gt; String
 </code></pre>
 <h3 id="arguments-2"><a class="header" href="#arguments-2">Arguments</a></h3>
-<p>commands
-: List of commands to be executed</p>
+<dl>
+<dt id="commands"><a class="header" href="#commands">commands</a></dt>
+<dd>List of commands to be executed</dd>
+</dl>
 <h2 id="function-library-lib.bash.command"><a class="header" href="#function-library-lib.bash.command"><code>lib.bash.command</code></a></h2>
 <p>Generate bash code representing program invocation command</p>
-<h3 id="example-3"><a class="header" href="#example-3">Example</a></h3>
+<h3 id="example-1-1"><a class="header" href="#example-1-1">Example</a></h3>
 <pre><code class="language-nix">command {flags=["foo"];parameters={bar="baz";};program="qux";}
 =&gt;
 "qux --foo --bar baz"
 </code></pre>
-<h3 id="type-3"><a class="header" href="#type-3">Type</a></h3>
+<h3 id="type-1-1"><a class="header" href="#type-1-1">Type</a></h3>
 <pre><code>options :: AttrSet -&gt; String
 </code></pre>
-<h3 id="arguments-3"><a class="header" href="#arguments-3">Arguments</a></h3>
-<p>config
-: Configuration including flags and parameters and program path</p>
+<h3 id="arguments-1-1"><a class="header" href="#arguments-1-1">Arguments</a></h3>
+<dl>
+<dt id="config"><a class="header" href="#config">config</a></dt>
+<dd>Configuration including flags and parameters and program path</dd>
+</dl>
 <h2 id="function-library-lib.bash.echoError"><a class="header" href="#function-library-lib.bash.echoError"><code>lib.bash.echoError</code></a></h2>
 <p>Generate bash code printing a message into standard error stream</p>
-<h3 id="example-4"><a class="header" href="#example-4">Example</a></h3>
+<h3 id="example-2-1"><a class="header" href="#example-2-1">Example</a></h3>
 <pre><code class="language-nix">echoError "foo bar"
 =&gt;
 "echo \"foo bar\" &gt;&amp;2"
 </code></pre>
-<h3 id="type-4"><a class="header" href="#type-4">Type</a></h3>
+<h3 id="type-2-1"><a class="header" href="#type-2-1">Type</a></h3>
 <pre><code>echoError :: String -&gt; String
 </code></pre>
-<h3 id="arguments-4"><a class="header" href="#arguments-4">Arguments</a></h3>
-<p>message
-: Message to be printed</p>
+<h3 id="arguments-2-1"><a class="header" href="#arguments-2-1">Arguments</a></h3>
+<dl>
+<dt id="message"><a class="header" href="#message">message</a></dt>
+<dd>Message to be printed</dd>
+</dl>
 <h2 id="function-library-lib.bash.matchPattern"><a class="header" href="#function-library-lib.bash.matchPattern"><code>lib.bash.matchPattern</code></a></h2>
 <p>Generate bash code which matches a text against a pattern</p>
-<h3 id="example-5"><a class="header" href="#example-5">Example</a></h3>
+<h3 id="example-3"><a class="header" href="#example-3">Example</a></h3>
 <pre><code class="language-nix">matchPattern {pattern="a([[:lower:]])c?";text="ab";}
 =&gt;
 "[p \"ab\" =~ a([[:lower:]])c? ]]"
 </code></pre>
-<h3 id="type-5"><a class="header" href="#type-5">Type</a></h3>
+<h3 id="type-3"><a class="header" href="#type-3">Type</a></h3>
 <pre><code>echoError :: AttrSet -&gt; String
 </code></pre>
-<h3 id="arguments-5"><a class="header" href="#arguments-5">Arguments</a></h3>
-<p>config
-: Configuration including pattern and text</p>
+<h3 id="arguments-3"><a class="header" href="#arguments-3">Arguments</a></h3>
+<dl>
+<dt id="config-1"><a class="header" href="#config-1">config</a></dt>
+<dd>Configuration including pattern and text</dd>
+</dl>
 <h2 id="function-library-lib.bash.options"><a class="header" href="#function-library-lib.bash.options"><code>lib.bash.options</code></a></h2>
 <p>Generate bash code representing command options</p>
-<h3 id="example-6"><a class="header" href="#example-6">Example</a></h3>
+<h3 id="example-4"><a class="header" href="#example-4">Example</a></h3>
 <pre><code class="language-nix">options {flags=["foo"];parameters={bar="baz";};}
 =&gt;
 "--foo --bar baz"
 </code></pre>
-<h3 id="type-6"><a class="header" href="#type-6">Type</a></h3>
+<h3 id="type-4"><a class="header" href="#type-4">Type</a></h3>
 <pre><code>options :: AttrSet -&gt; String
 </code></pre>
-<h3 id="arguments-6"><a class="header" href="#arguments-6">Arguments</a></h3>
-<p>config
-: Configuration including flags and parameters</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-constants"><a class="header" href="#sec-functions-library-constants">various constants</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-enum"><a class="header" href="#sec-functions-library-enum">enumerations</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-functions"><a class="header" href="#sec-functions-library-functions">functions</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-kdl"><a class="header" href="#sec-functions-library-kdl">KDL file format utils</a></h1>
+<h3 id="arguments-4"><a class="header" href="#arguments-4">Arguments</a></h3>
+<dl>
+<dt id="config-2"><a class="header" href="#config-2">config</a></dt>
+<dd>Configuration including flags and parameters</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-constants"><a class="header" href="#sec-functions-library-constants">various constants</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-enum"><a class="header" href="#sec-functions-library-enum">enumerations</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-functions"><a class="header" href="#sec-functions-library-functions">functions</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-kdl"><a class="header" href="#sec-functions-library-kdl">KDL file format utils</a></h1>
 <h2 id="function-library-lib.kdl.key"><a class="header" href="#function-library-lib.kdl.key"><code>lib.kdl.key</code></a></h2>
 <p>Generate a key with given name and arguments</p>
-<h3 id="example-7"><a class="header" href="#example-7">Example</a></h3>
+<h3 id="example-5"><a class="header" href="#example-5">Example</a></h3>
 <pre><code class="language-nix">key {name="foo";args=["bar" 123];}
 =&gt;
 "foo \"bar\" 123"
 </code></pre>
-<h3 id="type-7"><a class="header" href="#type-7">Type</a></h3>
+<h3 id="type-5"><a class="header" href="#type-5">Type</a></h3>
 <pre><code>key :: AttrSet -&gt; String
 </code></pre>
-<h3 id="arguments-7"><a class="header" href="#arguments-7">Arguments</a></h3>
-<p>config
-: Config containing name and arguments</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-lists"><a class="header" href="#sec-functions-library-lists">lists manipulation</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-lua"><a class="header" href="#sec-functions-library-lua">lua code generation helpers</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-markdown"><a class="header" href="#sec-functions-library-markdown">markdown code generation helpers</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-nixCli"><a class="header" href="#sec-functions-library-nixCli">nix CLI bash command generation helpers</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-shortcuts"><a class="header" href="#sec-functions-library-shortcuts">macOS keyboard shortcuts configuration support</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="sec-functions-library-strings"><a class="header" href="#sec-functions-library-strings">strings manipulation</a></h1>
+<h3 id="arguments-5"><a class="header" href="#arguments-5">Arguments</a></h3>
+<dl>
+<dt id="config-3"><a class="header" href="#config-3">config</a></dt>
+<dd>Config containing name and arguments</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-lists"><a class="header" href="#sec-functions-library-lists">lists manipulation</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-lua"><a class="header" href="#sec-functions-library-lua">lua code generation helpers</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-markdown"><a class="header" href="#sec-functions-library-markdown">markdown code generation helpers</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-nixCli"><a class="header" href="#sec-functions-library-nixCli">nix CLI bash command generation helpers</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-shortcuts"><a class="header" href="#sec-functions-library-shortcuts">macOS keyboard shortcuts configuration support</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-strings"><a class="header" href="#sec-functions-library-strings">strings manipulation</a></h1>
 <h2 id="function-library-lib.strings.camelToKebabCase"><a class="header" href="#function-library-lib.strings.camelToKebabCase"><code>lib.strings.camelToKebabCase</code></a></h2>
 <p>Convert camel-case string to kebab-case string</p>
-<h3 id="example-8"><a class="header" href="#example-8">Example</a></h3>
+<h3 id="example-6"><a class="header" href="#example-6">Example</a></h3>
 <pre><code class="language-nix">camelToKebabCase "fooBar"
 =&gt;
 "foo-bar"
 </code></pre>
-<h3 id="type-8"><a class="header" href="#type-8">Type</a></h3>
+<h3 id="type-6"><a class="header" href="#type-6">Type</a></h3>
 <pre><code>camelToKebabCase :: String -&gt; String
 </code></pre>
-<h3 id="arguments-8"><a class="header" href="#arguments-8">Arguments</a></h3>
-<p>input
-: Input string</p>
+<h3 id="arguments-6"><a class="header" href="#arguments-6">Arguments</a></h3>
+<dl>
+<dt id="input"><a class="header" href="#input">input</a></dt>
+<dd>Input string</dd>
+</dl>
 <h2 id="function-library-lib.strings.camelToSnakeCase"><a class="header" href="#function-library-lib.strings.camelToSnakeCase"><code>lib.strings.camelToSnakeCase</code></a></h2>
 <p>Convert camel-case string to snake-case string</p>
-<h3 id="example-9"><a class="header" href="#example-9">Example</a></h3>
+<h3 id="example-1-2"><a class="header" href="#example-1-2">Example</a></h3>
 <pre><code class="language-nix">camelToSnakeCase "fooBar"
 =&gt;
 "foo_bar"
 </code></pre>
-<h3 id="type-9"><a class="header" href="#type-9">Type</a></h3>
+<h3 id="type-1-2"><a class="header" href="#type-1-2">Type</a></h3>
 <pre><code>camelToSnakeCase :: String -&gt; String
 </code></pre>
-<h3 id="arguments-9"><a class="header" href="#arguments-9">Arguments</a></h3>
-<p>input
-: Input string</p>
+<h3 id="arguments-1-2"><a class="header" href="#arguments-1-2">Arguments</a></h3>
+<dl>
+<dt id="input-1"><a class="header" href="#input-1">input</a></dt>
+<dd>Input string</dd>
+</dl>
 
                     </main>
 
@@ -1580,6 +1707,11 @@ cmd_ret variables.</p>
 
         </div>
 
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
@@ -1588,17 +1720,17 @@ cmd_ret variables.</p>
         </script>
 
 
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
 
-        <script src="clipboard.min.js"></script>
-        <script src="highlight.js"></script>
-        <script src="book.js"></script>
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src="mermaid.min.js"></script>
-        <script src="mermaid-init.js"></script>
+        <script src="mermaid-69e1d02a.min.js"></script>
+        <script src="mermaid-init-4533fb11.js"></script>
 
         <script>
         window.addEventListener('load', function() {
