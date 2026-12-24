@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-af0c354a.js";
+            window.path_to_searchindex_js = "searchindex-3dbf6649.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-01e28da8.js"></script>
@@ -313,6 +313,50 @@ null or (function that evaluates to a(n) list of package)</p>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/browser.nix">&lt;nix-chad/modules/darwin/chad/browser.nix&gt;</a></li>
+</ul>
+<h2 id="chaddiskspacewarningenable"><a class="header" href="#chaddiskspacewarningenable">chad.diskSpaceWarning.enable</a></h2>
+<p>Check free disk space every hour and show a notification when it is
+running low. Each kind of notification is shown at most once a day.
+Nothing is ever deleted.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/disk-space-warning.nix">&lt;nix-chad/modules/darwin/chad/disk-space-warning.nix&gt;</a></li>
+</ul>
+<h2 id="chaddiskspacewarningcriticalbelowgb"><a class="header" href="#chaddiskspacewarningcriticalbelowgb">chad.diskSpaceWarning.criticalBelowGB</a></h2>
+<p>Amount of free disk space, in gigabytes, below which a critical
+notification is shown, even if a regular warning has been shown
+recently.</p>
+<p><em>Type:</em>
+positive integer, meaning &gt;0</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">10
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">5
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/disk-space-warning.nix">&lt;nix-chad/modules/darwin/chad/disk-space-warning.nix&gt;</a></li>
+</ul>
+<h2 id="chaddiskspacewarningwarnbelowgb"><a class="header" href="#chaddiskspacewarningwarnbelowgb">chad.diskSpaceWarning.warnBelowGB</a></h2>
+<p>Amount of free disk space, in gigabytes, below which a warning
+notification is shown.</p>
+<p><em>Type:</em>
+positive integer, meaning &gt;0</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">20
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">40
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/disk-space-warning.nix">&lt;nix-chad/modules/darwin/chad/disk-space-warning.nix&gt;</a></li>
 </ul>
 <h2 id="chaddockercleanupenable"><a class="header" href="#chaddockercleanupenable">chad.docker.cleanUp.enable</a></h2>
 <p>Periodically remove unused Docker data from the default Colima
