@@ -80,6 +80,36 @@ exts: with exts; [ grammarly ];
 
 
 
+## chad\.docker\.cleanUp\.enable
+
+
+
+Periodically remove unused Docker data from the default Colima
+virtual machine and return the freed space to macOS\.
+It deletes anonymous volumes and untagged images which are not
+used by any container, and build cache which has not been used
+for a week\.
+Containers, tagged images and named volumes are preserved\.
+Nothing happens when Colima is not running\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/docker\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/docker.nix)
+
+
+
 ## chad\.editor\.documentWidth
 
 
