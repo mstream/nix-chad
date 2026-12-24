@@ -45,6 +45,11 @@
           ];
           extraExtensions = exts: [ exts.grammarly ];
         };
+        diskSpaceWarning = {
+          criticalBelowGB = 15;
+          enable = true;
+          warnBelowGB = 40;
+        };
         docker = {
           cleanUp = {
             enable = false;
