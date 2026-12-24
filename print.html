@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-480b570d.js";
+            window.path_to_searchindex_js = "searchindex-af0c354a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-01e28da8.js"></script>
@@ -313,6 +313,23 @@ null or (function that evaluates to a(n) list of package)</p>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/browser.nix">&lt;nix-chad/modules/darwin/chad/browser.nix&gt;</a></li>
+</ul>
+<h2 id="chaddockercleanupenable"><a class="header" href="#chaddockercleanupenable">chad.docker.cleanUp.enable</a></h2>
+<p>Periodically remove unused Docker data from the default Colima
+virtual machine and return the freed space to macOS.
+It deletes anonymous volumes and untagged images which are not
+used by any container, and build cache which has not been used
+for a week.
+Containers, tagged images and named volumes are preserved.
+Nothing happens when Colima is not running.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/docker.nix">&lt;nix-chad/modules/darwin/chad/docker.nix&gt;</a></li>
 </ul>
 <h2 id="chadeditordocumentwidth"><a class="header" href="#chadeditordocumentwidth">chad.editor.documentWidth</a></h2>
 <p>Ideal maximum document’s width measured in number of characters.</p>
