@@ -31,7 +31,7 @@ let
         files = "find_files";
         gitBranches = "git_branches";
         gitCommits = "git_commits";
-        gitLocalChanges = "git_local_changes";
+        gitLocalChanges = "git_status";
         gitStash = "git_stash";
         vimBuffers = "buffers";
         vimCommands = "commands";
