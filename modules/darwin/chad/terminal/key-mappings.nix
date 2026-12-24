@@ -83,7 +83,7 @@ let
       sequence = "x";
     };
     moveFocusDown = {
-      description = "Move focus to a pane to the left";
+      description = "Move focus to a pane below";
       sequence = moveDownKey;
     };
     moveFocusLeft = {
@@ -95,7 +95,7 @@ let
       sequence = moveRightKey;
     };
     moveFocusUp = {
-      description = "Move focus to a pane to the left";
+      description = "Move focus to a pane above";
       sequence = moveUpKey;
     };
     newPane = {

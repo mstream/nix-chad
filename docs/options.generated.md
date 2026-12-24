@@ -684,30 +684,6 @@ string
 
 
 
-## chad\.editor\.keyMappings\.categorized\.find\.suffixes\.implementations
-
-
-
-implementations
-
-
-
-*Type:*
-string
-
-
-
-*Default:*
-
-```nix
-"i"
-```
-
-*Declared by:*
- - [\<nix-chad/modules/darwin/chad/editor>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor)
-
-
-
 ## chad\.editor\.keyMappings\.categorized\.find\.suffixes\.vimBuffers
 
 
@@ -1903,12 +1879,13 @@ false
 
 
 
-List of application names for which automatic
-window management should not be performed\.
-It can be figured out using this command:
+List of windows which should be floating instead of being
+managed automatically\.
+Application names and window titles can be figured out using
+this command:
 
 ```shell
-  yabai -m query --windows
+  aerospace list-windows --all
 ```
 
 
@@ -2256,7 +2233,7 @@ string
 
 
 
-A list of desirect directories to be created in the home
+A list of directories to be created in the home
 directory of the user\.
 It is up to the user to provide the contents of these
 directories\.
