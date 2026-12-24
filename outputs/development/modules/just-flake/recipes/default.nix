@@ -8,7 +8,7 @@
 let
   dependencies = {
     inherit chadLib groups nixBuildCommand;
-    nixOsVersion = "26.05";
+    nixOsVersion = "26.11";
   };
 in
 {

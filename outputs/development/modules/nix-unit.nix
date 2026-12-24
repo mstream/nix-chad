@@ -6,10 +6,9 @@
   perSystem = _: {
     nix-unit = {
       inherit inputs;
-      # TODO: restore once
+      # Evaluating partitions fetches their inputs, which are not passed to
+      # the sandbox. There is no upstream fix planned:
       # https://github.com/nix-community/nix-unit/issues/270
-      # is fixed
-      # allowNetwork = false;
       allowNetwork = true;
       enableSystemAgnostic = true;
     };

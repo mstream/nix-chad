@@ -10,6 +10,9 @@ let
 in
 {
   programs.firefox = {
+    # On macOS 27+, Firefox builds not signed by Mozilla cannot access the
+    # default "Firefox" directory.
+    configPath = "Library/Application Support/org.nixos.firefox";
     enable = true;
     package = pkgs.firefox-esr;
     policies = {
