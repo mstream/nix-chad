@@ -80,6 +80,99 @@ exts: with exts; [ grammarly ];
 
 
 
+## chad\.diskSpaceWarning\.enable
+
+
+
+Check free disk space every hour and show a notification when it is
+running low\. Each kind of notification is shown at most once a day\.
+Nothing is ever deleted\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/disk-space-warning\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/disk-space-warning.nix)
+
+
+
+## chad\.diskSpaceWarning\.criticalBelowGB
+
+
+
+Amount of free disk space, in gigabytes, below which a critical
+notification is shown, even if a regular warning has been shown
+recently\.
+
+
+
+*Type:*
+positive integer, meaning >0
+
+
+
+*Default:*
+
+```nix
+10
+```
+
+
+
+*Example:*
+
+```nix
+5
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/disk-space-warning\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/disk-space-warning.nix)
+
+
+
+## chad\.diskSpaceWarning\.warnBelowGB
+
+
+
+Amount of free disk space, in gigabytes, below which a warning
+notification is shown\.
+
+
+
+*Type:*
+positive integer, meaning >0
+
+
+
+*Default:*
+
+```nix
+20
+```
+
+
+
+*Example:*
+
+```nix
+40
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/disk-space-warning\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/disk-space-warning.nix)
+
+
+
 ## chad\.docker\.cleanUp\.enable
 
 

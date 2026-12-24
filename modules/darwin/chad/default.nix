@@ -25,6 +25,7 @@ in
 
   imports = [
     ./browser.nix
+    ./disk-space-warning.nix
     ./docker.nix
     ./editor
     ./git.nix
