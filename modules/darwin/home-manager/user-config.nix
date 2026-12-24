@@ -109,7 +109,10 @@ in
       sessionVariables = {
         DIRENV_WARN_TIMEOUT = "30s";
       };
-      stateVersion = cfg.nixpkgsReleaseVersion;
+      # Deliberately not tied to the nixpkgs release version. It should
+      # change only after migrating the state of the affected programs, as
+      # described in the Home Manager release notes.
+      stateVersion = "26.05";
     };
   };
 }
