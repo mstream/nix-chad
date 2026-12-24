@@ -1,88 +1,72 @@
 { chadLib, ... }:
 let
+  docsLibPath = ../outputs/development/packages/docs/lib;
+  validators = import (docsLibPath + /validators.nix) {
+    inherit chadLib;
+  };
   keymaps = {
-    "Group 1" = [
+    categorized = {
+      "Group 1" = [
+        {
+          description = "do something";
+          sequence = "abc";
+        }
+        {
+          description = "do something else";
+          sequence = "def";
+        }
+      ];
+      "Group 2" = [
+        {
+          description = "do yet another thing";
+          sequence = "ghi";
+        }
+      ];
+    };
+    uncategorized = [
       {
-        combination = "abc";
-        description = "do something";
-      }
-      {
-        combination = "def";
-        description = "do something else";
-      }
-    ];
-    "Group 2" = [
-      {
-        combination = "ghi";
-        description = "do yet another thing";
+        description = "do a miscellaneous thing";
+        sequence = "jkl";
       }
     ];
   };
-  actualAst = import ../packages/docs/lib/neovim-keymaps-ast.nix {
-    inherit chadLib keymaps;
+  actualAst = import (docsLibPath + /neovim-keymaps-ast.nix) {
+    inherit chadLib keymaps validators;
+  };
+  header = title: {
+    t = "Header";
+    c = [
+      3
+      [
+        ""
+        [ ]
+        [ ]
+      ]
+      [
+        {
+          t = "Str";
+          c = title;
+        }
+      ]
+    ];
+  };
+  entry = text: {
+    t = "Plain";
+    c = [
+      {
+        t = "Str";
+        c = text;
+      }
+    ];
   };
   expectedAst = [
-    {
-      t = "Header";
-      c = [
-        3
-        [
-          ""
-          [ ]
-          [ ]
-        ]
-        [
-          {
-            t = "Str";
-            c = "Group 1";
-          }
-        ]
-      ];
-    }
-    {
-      t = "Plain";
-      c = [
-        {
-          t = "Str";
-          c = "abc - do something";
-        }
-      ];
-    }
-    {
-      t = "Plain";
-      c = [
-        {
-          t = "Str";
-          c = "def - do something else";
-        }
-      ];
-    }
-    {
-      t = "Header";
-      c = [
-        3
-        [
-          ""
-          [ ]
-          [ ]
-        ]
-        [
-          {
-            t = "Str";
-            c = "Group 2";
-          }
-        ]
-      ];
-    }
-    {
-      t = "Plain";
-      c = [
-        {
-          t = "Str";
-          c = "ghi - do yet another thing";
-        }
-      ];
-    }
+    (header "Group 1")
+    (entry "do something - abc")
+    (entry "do something else - def")
+    (header "Group 2")
+    (entry "do yet another thing - ghi")
+    (header "Miscellaneous")
+    (entry "do a miscellaneous thing - jkl")
   ];
 in
 {

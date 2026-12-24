@@ -13,7 +13,10 @@ let
   testsFlakeModule =
     { chadLibBundle, ... }:
     {
-      flake.tests.chadLib = chadLibBundle.tests;
+      flake.tests = {
+        chadLib = chadLibBundle.tests;
+        project = import ../test { inherit chadLib; };
+      };
     };
 in
 chadLib.functions.constant {
