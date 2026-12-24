@@ -45,6 +45,11 @@
           ];
           extraExtensions = exts: [ exts.grammarly ];
         };
+        docker = {
+          cleanUp = {
+            enable = false;
+          };
+        };
         editor = {
           extremeMeasures = true;
           lineNumbering = "absolute";

@@ -25,6 +25,7 @@ in
 
   imports = [
     ./browser.nix
+    ./docker.nix
     ./editor
     ./git.nix
     ./gpg.nix
