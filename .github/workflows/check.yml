@@ -3,6 +3,8 @@ name: Check
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
 permissions:
   packages: write
   contents: write
@@ -30,6 +32,7 @@ jobs:
       - name: Generate documentation website
         run: nix build .#website
       - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
