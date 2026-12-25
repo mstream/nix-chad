@@ -101,10 +101,10 @@ let
         in
         chadLib.strings.concatMapStringsSep lineBreakIndentation (
           chadLib.functions.compose
-          [
-            renderItem
-            (s: "${prefix}${s}")
-          ]
+            [
+              renderItem
+              (s: "${prefix}${s}")
+            ]
         ) items;
       listItem =
         { children, ... }:

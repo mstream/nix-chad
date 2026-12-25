@@ -135,19 +135,21 @@ let
     ];
   };
 
-  alacrittyAst =
-    [ (programHeaderAst "Terminal Workspace (Zellij)") ]
-    ++ (import ./zellij-keymaps-ast.nix {
-      inherit chadLib validators;
-      keymaps = zellijKeymaps;
-    });
+  alacrittyAst = [
+    (programHeaderAst "Terminal Workspace (Zellij)")
+  ]
+  ++ (import ./zellij-keymaps-ast.nix {
+    inherit chadLib validators;
+    keymaps = zellijKeymaps;
+  });
 
-  neovimAst =
-    [ (programHeaderAst "Editor (NeoVim)") ]
-    ++ (import ./neovim-keymaps-ast.nix {
-      inherit chadLib validators;
-      keymaps = neovimKeymaps;
-    });
+  neovimAst = [
+    (programHeaderAst "Editor (NeoVim)")
+  ]
+  ++ (import ./neovim-keymaps-ast.nix {
+    inherit chadLib validators;
+    keymaps = neovimKeymaps;
+  });
 
   tocAst = [
     {

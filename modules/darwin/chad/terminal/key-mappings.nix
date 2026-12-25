@@ -155,37 +155,36 @@ let
       sequence = "c";
     };
   };
-  tab =
+  tab = {
+    breakPaneIntoNewTab = {
+      description = "Break the focused pane into a new tab";
+      sequence = "b";
+    };
+    closeTab = {
+      description = "Close the current tab";
+      sequence = "x";
+    };
+    newTab = {
+      description = "Create a new tab";
+      sequence = "n";
+    };
+    toggleTab = {
+      description = "Switch between two most recently used tabs";
+      sequence = "Tab";
+    };
+  }
+  // foldIntegersBetween1And9IntoAttrs (
+    idx:
+    let
+      idxRep = toString idx;
+    in
     {
-      breakPaneIntoNewTab = {
-        description = "Break the focused pane into a new tab";
-        sequence = "b";
-      };
-      closeTab = {
-        description = "Close the current tab";
-        sequence = "x";
-      };
-      newTab = {
-        description = "Create a new tab";
-        sequence = "n";
-      };
-      toggleTab = {
-        description = "Switch between two most recently used tabs";
-        sequence = "Tab";
+      "goToTab${idxRep}" = {
+        description = "Switch to tab under index of ${idxRep}";
+        sequence = idxRep;
       };
     }
-    // foldIntegersBetween1And9IntoAttrs (
-      idx:
-      let
-        idxRep = toString idx;
-      in
-      {
-        "goToTab${idxRep}" = {
-          description = "Switch to tab under index of ${idxRep}";
-          sequence = idxRep;
-        };
-      }
-    );
+  );
 
 in
 {

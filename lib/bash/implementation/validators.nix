@@ -54,10 +54,10 @@ rec {
 
   variableName = restrict "valid Bash variable name" (
     chadLib.functions.compose
-    [
-      (chadLib.core.match "[a-zA-Z_][a-zA-Z_0-9]*")
-      chadLib.core.isList
-    ]
+      [
+        (chadLib.core.match "[a-zA-Z_][a-zA-Z_0-9]*")
+        chadLib.core.isList
+      ]
   ) singleLineString;
 
   variableReference = defun [
