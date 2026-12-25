@@ -2,11 +2,11 @@
   chadLib,
   config,
   pkgs,
-  system,
   ...
 }:
 let
   cfg = config.chad;
+  inherit (pkgs.stdenv.hostPlatform) system;
   userName = "${cfg.user.name}";
   substitutersInfo = {
     "https://cache.nixos.org" =

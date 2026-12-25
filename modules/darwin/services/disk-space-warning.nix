@@ -1,6 +1,7 @@
 {
   chadLib,
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -83,7 +84,7 @@ let
   };
 in
 {
-  config = chadLib.modules.mkIf cfg.diskSpaceWarning.enable {
+  config = lib.mkIf cfg.diskSpaceWarning.enable {
     launchd.user.agents.disk-space-warning = {
       serviceConfig = {
         LowPriorityIO = true;

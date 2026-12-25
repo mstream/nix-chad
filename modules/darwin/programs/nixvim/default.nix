@@ -1,4 +1,4 @@
-{ nixpkgs, ... }:
+{ pkgs, ... }:
 {
   config = {
     programs.nixvim = {
@@ -13,7 +13,7 @@
           allowBroken = false;
           allowUnfree = true;
         };
-        source = nixpkgs;
+        source = pkgs.path;
       };
       viAlias = true;
       vimAlias = true;

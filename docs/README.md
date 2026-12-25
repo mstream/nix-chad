@@ -106,6 +106,14 @@ it is highly recommended to:**
 - observe if initialization scripts do not produce any errors,
 - and if so, use the previous session to fix the issues
 
+### Using as a nix-darwin module
+
+If you already have a `nix-darwin` configuration, or need to change
+something that is not covered by the `chad` options, import
+`nix-chad.darwinModules.default` into it, like in
+[this](https://github.com/mstream/nix-chad/blob/main/examples/module/flake.nix) example.
+Home Manager and nixvim modules are already included.
+
 ## Updating
 
 To stay up-to-date with changes to Nix Chad, run periodically:

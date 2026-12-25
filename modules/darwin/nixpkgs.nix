@@ -1,9 +1,5 @@
-{
-  config,
-  nur,
-  purescript-overlay,
-  ...
-}:
+{ inputs }:
+{ config, ... }:
 let
   cfg = config.chad;
 in
@@ -13,8 +9,6 @@ in
       allowBroken = false;
       allowUnfree = !cfg.software.openSourceOnly;
     };
-    overlays = import ../../overlays/nixpkgs.nix {
-      inherit nur purescript-overlay;
-    };
+    overlays = import ../../overlays/nixpkgs.nix inputs;
   };
 }
