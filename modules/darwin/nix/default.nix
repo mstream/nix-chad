@@ -7,7 +7,6 @@
 let
   cfg = config.chad;
   inherit (pkgs.stdenv.hostPlatform) system;
-  userName = "${cfg.user.name}";
   substitutersInfo = {
     "https://cache.nixos.org" =
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
@@ -26,14 +25,6 @@ in
   config = {
     nix = {
       checkConfig = true;
-      extraOptions = ''
-        system = ${system}
-        extra-platforms = ${system}
-        experimental-features = nix-command flakes
-        build-users-group = nixbld
-        download-buffer-size = 134217728
-        trusted-users = ${userName}
-      '';
       linux-builder.enable = cfg.initialSetup;
       package = pkgs.nix;
       registry = {
@@ -63,13 +54,21 @@ in
         };
       };
       settings = {
+        inherit system;
         auto-optimise-store = false;
+        download-buffer-size = 134217728;
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        extra-platforms = [ system ];
         fallback = true;
         sandbox = true;
         ssl-cert-file = cfg.sslCertFilePath;
         substituters = substituterUrls;
         trusted-public-keys = substituterPublicKeys;
         trusted-substituters = substituterUrls;
+        trusted-users = [ cfg.user.name ];
       };
     };
   };
