@@ -59,6 +59,7 @@
           extremeMeasures = true;
           lineNumbering = "absolute";
         };
+        extraFonts = pkgs: [ pkgs.nerd-fonts.fira-code ];
         extraPackages = pkgs: [ pkgs.cowsay ];
         fontSize = 16;
         gpg = {

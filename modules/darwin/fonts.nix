@@ -1,10 +1,11 @@
-{ lib, pkgs, ... }:
+{ config, pkgs, ... }:
 let
-  nerdFonts = lib.filter lib.isDerivation (
-    lib.attrValues pkgs.nerd-fonts
-  );
-  otherFonts = [ ];
+  cfg = config.chad;
 in
 {
-  fonts.packages = otherFonts ++ nerdFonts;
+  # The font used by the terminal
+  fonts.packages = [
+    pkgs.nerd-fonts.jetbrains-mono
+  ]
+  ++ cfg.extraFonts pkgs;
 }

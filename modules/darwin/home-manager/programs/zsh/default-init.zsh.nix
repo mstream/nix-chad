@@ -42,8 +42,4 @@
   bindkey -M viins "^${selectNextKey}" down-history 
   bindkey -M vicmd "^${selectPreviousKey}" up-history 
   bindkey -M viins "^${selectPreviousKey}" up-history 
-
-  export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
-
-  gpgconf --launch gpg-agent
 ''

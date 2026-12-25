@@ -20,10 +20,11 @@
       config = {
         browser = {
           # Browser bookmarks
-          # Not supported until there is a nix-native browser for
-          # Apple Silicon available.
           bookmarks = [ ];
         };
+
+        # Additional fonts to be installed.
+        extraFonts = pkgs: with pkgs; [ ];
 
         # Additional nixpkgs packages to be accessible for the user.
         extraPackages = pkgs: with pkgs; [ ];
@@ -36,7 +37,8 @@
           # This is expected to be different for individuals.
           # The key is not part of this repository and has to be
           # provided manually.
-          defaultKey = "BE318F09150F6CB0724FFEC0319EE1D7FC029354";
+          # GPG is not configured when it is not set.
+          defaultKey = null;
         };
 
         keyboard = {
@@ -77,7 +79,7 @@
         };
 
         user = {
-          email = "my-user.example.com";
+          email = "my-user@example.com";
 
           # A list of directories to be created in the home
           # directory of the user.

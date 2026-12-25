@@ -11,6 +11,15 @@ let
       lib.length duplicates > 0
     ) "Duplicate abbreviations: ${toString duplicates}")
       (lib.mergeAttrsList xs);
+
+  # Aliases do not support the "%" cursor placeholders. The ones at the end
+  # can be skipped, but other abbreviations do not make sense without them.
+  toAliases =
+    abbreviations:
+    lib.filterAttrs (_: expansion: !lib.hasInfix "%" expansion) (
+      lib.mapAttrs (_: lib.removeSuffix " %") abbreviations
+    );
+
   cd = {
     "\\-" = "cd -";
     "1" = "cd +1";
@@ -90,7 +99,7 @@ let
   };
 in
 {
-  inherit mergeAbbreviations;
+  inherit mergeAbbreviations toAliases;
   defaultAbbreviations = mergeAbbreviations [
     cd
     docker

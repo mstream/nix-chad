@@ -29,6 +29,10 @@ in
             An attribute set that maps aliases (the top level attribute names
             in this option) to abbreviations. Abbreviations are expanded with
             the longer phrase after they are entered.
+            The "%" character marks a place for the cursor.
+            When only Open Source software is allowed, plain aliases are used
+            instead. The placeholder is skipped if it is the last word, and
+            abbreviations which have it anywhere else are not available.
           '';
         };
       };
