@@ -84,7 +84,7 @@ in
 
   config = {
     home = {
-      enableNixpkgsReleaseCheck = true;
+      enableNixpkgsReleaseCheck = lib.mkDefault true;
       file = homeFiles;
       packages = otherPackages ++ cfg.extraPackages pkgs;
       sessionPath = [
@@ -92,12 +92,12 @@ in
         "$HOME/.local/bin"
       ];
       sessionVariables = {
-        DIRENV_WARN_TIMEOUT = "30s";
+        DIRENV_WARN_TIMEOUT = lib.mkDefault "30s";
       };
       # Deliberately not tied to the nixpkgs release version. It should
       # change only after migrating the state of the affected programs, as
       # described in the Home Manager release notes.
-      stateVersion = "26.05";
+      stateVersion = lib.mkDefault "26.05";
     };
   };
 }

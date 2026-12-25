@@ -18,6 +18,8 @@
 
 - [markdown](./markdown.md)
 
+- [modules](./modules.md)
+
 - [nixCli](./nix-cli.md)
 
 - [shortcuts](./shortcuts.md)

@@ -1,9 +1,14 @@
-{ osConfig, pkgs, ... }:
+{
+  chadLib,
+  osConfig,
+  pkgs,
+  ...
+}:
 let
   cfg = osConfig.chad;
 in
 {
-  programs.vscode = {
+  programs.vscode = chadLib.modules.mkOverridable {
     enable = !cfg.software.openSourceOnly;
     profiles.default.extensions = with pkgs.vscode-extensions; [
       dhall.dhall-lang

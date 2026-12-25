@@ -1,9 +1,9 @@
-{ osConfig, ... }:
+{ chadLib, osConfig, ... }:
 let
   cfg = osConfig.chad;
 in
 {
-  programs.git = {
+  programs.git = chadLib.modules.mkOverridable {
     enable = true;
     settings = {
       aliases = { };
