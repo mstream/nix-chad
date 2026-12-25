@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>PureScript JSON Schema</title>
+        <title>Nix Chad</title>
         <meta name="robots" content="noindex">
 
 
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3dbf6649.js";
+            window.path_to_searchindex_js = "searchindex-9fca9e10.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-01e28da8.js"></script>
@@ -138,7 +138,7 @@
                         </button>
                     </div>
 
-                    <h1 class="menu-title">PureScript JSON Schema</h1>
+                    <h1 class="menu-title">Nix Chad</h1>
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
@@ -261,7 +261,7 @@ it is highly recommended to:</strong></p>
 <li>and if so, use the previous session to fix the issues</li>
 </ul>
 <h2 id="updating"><a class="header" href="#updating">Updating</a></h2>
-<p>To stay up-to-date witch changes to Nix Chad, run periodically:</p>
+<p>To stay up-to-date with changes to Nix Chad, run periodically:</p>
 <pre><code class="language-bash">nix flake update
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -591,17 +591,6 @@ string</p>
 string</p>
 <p><em>Default:</em></p>
 <pre><code class="language-nix">"gs"
-</code></pre>
-<p><em>Declared by:</em></p>
-<ul>
-<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
-</ul>
-<h2 id="chadeditorkeymappingscategorizedfindsuffixesimplementations"><a class="header" href="#chadeditorkeymappingscategorizedfindsuffixesimplementations">chad.editor.keyMappings.categorized.find.suffixes.implementations</a></h2>
-<p>implementations</p>
-<p><em>Type:</em>
-string</p>
-<p><em>Default:</em></p>
-<pre><code class="language-nix">"i"
 </code></pre>
 <p><em>Declared by:</em></p>
 <ul>
@@ -1165,10 +1154,11 @@ boolean</p>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/manage-windows.nix">&lt;nix-chad/modules/darwin/chad/manage-windows.nix&gt;</a></li>
 </ul>
 <h2 id="chadmanagewindowsexclusions"><a class="header" href="#chadmanagewindowsexclusions">chad.manageWindows.exclusions</a></h2>
-<p>List of application names for which automatic
-window management should not be performed.
-It can be figured out using this command:</p>
-<pre><code class="language-shell">  yabai -m query --windows
+<p>List of windows which should be floating instead of being
+managed automatically.
+Application names and window titles can be figured out using
+this command:</p>
+<pre><code class="language-shell">  aerospace list-windows --all
 </code></pre>
 <p><em>Type:</em>
 list of (submodule)</p>
@@ -1337,7 +1327,7 @@ string</p>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/user.nix">&lt;nix-chad/modules/darwin/chad/user.nix&gt;</a></li>
 </ul>
 <h2 id="chaduserhomedirectories"><a class="header" href="#chaduserhomedirectories">chad.user.homeDirectories</a></h2>
-<p>A list of desirect directories to be created in the home
+<p>A list of directories to be created in the home
 directory of the user.
 It is up to the user to provide the contents of these
 directories.</p>
@@ -1405,10 +1395,10 @@ string</p>
 <p>Switch to Tab mode - Ctrl t</p>
 <h3 id="pane"><a class="header" href="#pane">Pane</a></h3>
 <p>Close currently focused pane - x</p>
-<p>Move focus to a pane to the left - j</p>
+<p>Move focus to a pane below - j</p>
 <p>Move focus to a pane to the left - h</p>
 <p>Move focus to a pane to the right - l</p>
-<p>Move focus to a pane to the left - k</p>
+<p>Move focus to a pane above - k</p>
 <p>Create a new pane - n</p>
 <p>Toggle frames rendering for panes - z</p>
 <p>Toggle fullscreen mode of the focused pane - f</p>
@@ -1440,10 +1430,10 @@ string</p>
 <p>Switch between two most recently used tabs - Tab</p>
 <h3 id="shared"><a class="header" href="#shared">Shared</a></h3>
 <p>Close currently focused pane - Alt x</p>
-<p>Move focus to a pane to the left - Alt j</p>
+<p>Move focus to a pane below - Alt j</p>
 <p>Move focus to a pane to the left - Alt h</p>
 <p>Move focus to a pane to the right - Alt l</p>
-<p>Move focus to a pane to the left - Alt k</p>
+<p>Move focus to a pane above - Alt k</p>
 <p>Create a new pane - Alt n</p>
 <p>Toggle frames rendering for panes - Alt z</p>
 <p>Toggle fullscreen mode of the focused pane - Alt f</p>
@@ -1470,7 +1460,6 @@ string</p>
 <p>Git commits - &lt;leader&gt;fgc</p>
 <p>Git local changes - &lt;leader&gt;fgl</p>
 <p>Git stashed changes - &lt;leader&gt;fgs</p>
-<p>implementations - &lt;leader&gt;fi</p>
 <p>Vim buffers - &lt;leader&gt;fvb</p>
 <p>Vim commands - &lt;leader&gt;fvc</p>
 <p>Vim help topics - &lt;leader&gt;fvh</p>
