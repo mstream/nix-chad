@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-eb2819c7.js";
+            window.path_to_searchindex_js = "searchindex-2c0bc33d.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-d1bb818c.js"></script>
+        <script src="toc-6fca2593.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -1556,6 +1556,9 @@ help of <code>inputs.{NAME_OF_TRANSITIVE_INPUT}.follows</code> property.</p>
 <p><a href="#sec-functions-library-markdown">markdown</a></p>
 </li>
 <li>
+<p><a href="#sec-functions-library-modules">modules</a></p>
+</li>
+<li>
 <p><a href="#sec-functions-library-nixCli">nixCli</a></p>
 </li>
 <li>
@@ -1710,6 +1713,29 @@ cmd_ret variables.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="sec-functions-library-markdown"><a class="header" href="#sec-functions-library-markdown">markdown code generation helpers</a></h1>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sec-functions-library-modules"><a class="header" href="#sec-functions-library-modules">module system helpers</a></h1>
+<h2 id="function-library-lib.modules.mkOverridable"><a class="header" href="#function-library-lib.modules.mkOverridable"><code>lib.modules.mkOverridable</code></a></h2>
+<p>Let users override single values of a nested attribute set, without
+the need of using mkForce.</p>
+<p>Lists are left untouched, because the module system concatenates
+them with the ones defined by users. With a lower priority they would
+be discarded instead. For the same reason, do not use it for options
+of the “lines” type. Values with a priority or a condition already
+set are left untouched as well.</p>
+<h3 id="example-6"><a class="header" href="#example-6">Example</a></h3>
+<pre><code class="language-nix">mkOverridable {a={b=1;c=[2];};}
+=&gt;
+{a={b=mkOverride 900 1;c=[2];};}
+</code></pre>
+<h3 id="type-6"><a class="header" href="#type-6">Type</a></h3>
+<pre><code>mkOverridable :: AttrSet -&gt; AttrSet
+</code></pre>
+<h3 id="arguments-6"><a class="header" href="#arguments-6">Arguments</a></h3>
+<dl>
+<dt id="config-4"><a class="header" href="#config-4">config</a></dt>
+<dd>Nested attribute set with option values</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="sec-functions-library-nixCli"><a class="header" href="#sec-functions-library-nixCli">nix CLI bash command generation helpers</a></h1>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="sec-functions-library-shortcuts"><a class="header" href="#sec-functions-library-shortcuts">macOS keyboard shortcuts configuration support</a></h1>
@@ -1717,15 +1743,15 @@ cmd_ret variables.</p>
 <h1 id="sec-functions-library-strings"><a class="header" href="#sec-functions-library-strings">strings manipulation</a></h1>
 <h2 id="function-library-lib.strings.camelToKebabCase"><a class="header" href="#function-library-lib.strings.camelToKebabCase"><code>lib.strings.camelToKebabCase</code></a></h2>
 <p>Convert camel-case string to kebab-case string</p>
-<h3 id="example-6"><a class="header" href="#example-6">Example</a></h3>
+<h3 id="example-7"><a class="header" href="#example-7">Example</a></h3>
 <pre><code class="language-nix">camelToKebabCase "fooBar"
 =&gt;
 "foo-bar"
 </code></pre>
-<h3 id="type-6"><a class="header" href="#type-6">Type</a></h3>
+<h3 id="type-7"><a class="header" href="#type-7">Type</a></h3>
 <pre><code>camelToKebabCase :: String -&gt; String
 </code></pre>
-<h3 id="arguments-6"><a class="header" href="#arguments-6">Arguments</a></h3>
+<h3 id="arguments-7"><a class="header" href="#arguments-7">Arguments</a></h3>
 <dl>
 <dt id="input"><a class="header" href="#input">input</a></dt>
 <dd>Input string</dd>
