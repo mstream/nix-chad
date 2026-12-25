@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-ee132dfe.js";
+            window.path_to_searchindex_js = "../searchindex-0ec6f87b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-6fca2593.js"></script>
@@ -186,7 +186,7 @@ to guarantee that they share the same versions, use these rules:</p>
 <ol>
 <li>If the input repository uses tags - use them.</li>
 <li>If the input repository does not use tags - use commit hashes.</li>
-<li>For <code>nixpkgs</code> use commit hashes from the branch which is appropriate for this project, namely <code>nixpkgs-{NIXOS_RELEASE_VERSION}-darwin</code>.</li>
+<li>For <code>nixpkgs</code> use commit hashes from the branch which is appropriate for this project, namely <code>nixos-${NIXOS_RELEASE_VERSION}</code>.</li>
 <li>For <code>home-manager</code> use commit hashes from the branch which corresponds to the <code>nixpkgs</code> version, namely <code>release-${NIXOS_RELEASE_VERSION}</code>.</li>
 <li>For <code>nix-darwin</code> use commit hashes from the branch which corresponds to the <code>nixpkgs</code> version, namely <code>nix-darwin-${NIXOS_RELEASE_VERSION}</code>.</li>
 <li>For <code>nixvim</code> use commit hashes from the branch which corresponds to the <code>nixpkgs</code> version, namely <code>nixos-${NIXOS_RELEASE_VERSION}</code>.</li>
