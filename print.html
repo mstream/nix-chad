@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-98e3f63e.js";
+            window.path_to_searchindex_js = "searchindex-e5e14770.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d1bb818c.js"></script>
@@ -262,6 +262,12 @@ it is highly recommended to:</strong></p>
 <li>observe if initialization scripts do not produce any errors,</li>
 <li>and if so, use the previous session to fix the issues</li>
 </ul>
+<h3 id="using-as-a-nix-darwin-module"><a class="header" href="#using-as-a-nix-darwin-module">Using as a nix-darwin module</a></h3>
+<p>If you already have a <code>nix-darwin</code> configuration, or need to change
+something that is not covered by the <code>chad</code> options, import
+<code>nix-chad.darwinModules.default</code> into it, like in
+<a href="https://github.com/mstream/nix-chad/blob/main/examples/module/flake.nix">this</a> example.
+Home Manager and nixvim modules are already included.</p>
 <h2 id="updating"><a class="header" href="#updating">Updating</a></h2>
 <p>To stay up-to-date with changes to Nix Chad, run periodically:</p>
 <pre><code class="language-bash">nix flake update
