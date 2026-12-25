@@ -25,7 +25,7 @@ in
     settings = {
       options = {
         always_divide_middle = false;
-        globalStatus = true;
+        globalstatus = true;
         icons_enabled = true;
         refresh = {
           statusline = refreshInterval;
