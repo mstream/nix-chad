@@ -32,7 +32,8 @@ in
           tabline = refreshInterval;
           winbar = refreshInterval;
         };
-        theme = "catppuccin";
+        # Follows the flavour of the color scheme
+        theme = "catppuccin-nvim";
       };
 
       sections =
