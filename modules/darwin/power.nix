@@ -1,9 +1,10 @@
-_: {
+{ lib, ... }:
+{
   power = {
-    restartAfterFreeze = true;
+    restartAfterFreeze = lib.mkDefault true;
     # not supported on macbook m1
     # restartAfterPowerFailure = true;
-    sleep = {
+    sleep = lib.mapAttrs (_: lib.mkDefault) {
       allowSleepByPowerButton = true;
       computer = "never";
       display = 15;

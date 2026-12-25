@@ -1,5 +1,5 @@
-_: {
-  config.system.defaults.screencapture = {
+{ lib, ... }: {
+  config.system.defaults.screencapture = lib.mapAttrs (_: lib.mkDefault) {
     disable-shadow = false;
     location = null;
     include-date = true;

@@ -1,5 +1,7 @@
-_: {
-  config.system.defaults.SoftwareUpdate = {
-    AutomaticallyInstallMacOSUpdates = false;
-  };
+{ lib, ... }: {
+  config.system.defaults.SoftwareUpdate =
+    lib.mapAttrs (_: lib.mkDefault)
+      {
+        AutomaticallyInstallMacOSUpdates = false;
+      };
 }

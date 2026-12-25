@@ -1,5 +1,5 @@
-_: {
-  config.system.defaults.controlcenter = {
+{ lib, ... }: {
+  config.system.defaults.controlcenter = lib.mapAttrs (_: lib.mkDefault) {
     AirDrop = true;
     BatteryShowPercentage = false;
     Bluetooth = true;

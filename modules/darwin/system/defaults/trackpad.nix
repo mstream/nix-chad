@@ -1,5 +1,5 @@
-_: {
-  config.system.defaults.trackpad = {
+{ lib, ... }: {
+  config.system.defaults.trackpad = lib.mapAttrs (_: lib.mkDefault) {
     ActuateDetents = true;
     ActuationStrength = 1;
     Clicking = false;

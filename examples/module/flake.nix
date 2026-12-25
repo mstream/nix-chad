@@ -22,6 +22,7 @@
               environment.systemPackages = [ pkgs.cowsay ];
               networking.hostName = "macbook";
               nixpkgs.hostPlatform = "aarch64-darwin";
+              system.defaults.dock.orientation = "left";
             }
           )
         ];

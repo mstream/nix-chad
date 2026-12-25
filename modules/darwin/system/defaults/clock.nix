@@ -1,12 +1,14 @@
-_: {
-  config.system.defaults.menuExtraClock = {
-    FlashDateSeparators = false;
-    IsAnalog = false;
-    Show24Hour = true;
-    ShowAMPM = null;
-    ShowDayOfMonth = true;
-    ShowDayOfWeek = true;
-    ShowDate = 0;
-    ShowSeconds = false;
-  };
+{ lib, ... }: {
+  config.system.defaults.menuExtraClock =
+    lib.mapAttrs (_: lib.mkDefault)
+      {
+        FlashDateSeparators = false;
+        IsAnalog = false;
+        Show24Hour = true;
+        ShowAMPM = null;
+        ShowDayOfMonth = true;
+        ShowDayOfWeek = true;
+        ShowDate = 0;
+        ShowSeconds = false;
+      };
 }
