@@ -14,7 +14,7 @@ in
     # default "Firefox" directory.
     configPath = "Library/Application Support/org.nixos.firefox";
     enable = true;
-    package = pkgs.firefox-esr;
+    package = pkgs.firefox;
     policies = {
       # FIXME
       # policies do not seem to work, at least not with non-standard
