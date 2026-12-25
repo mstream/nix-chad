@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-e5e14770.js";
+            window.path_to_searchindex_js = "searchindex-eb2819c7.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d1bb818c.js"></script>
@@ -210,9 +210,9 @@
 <h2 id="chadbrowserextraextensions"><a class="header" href="#chadbrowserextraextensions">chad.browser.extraExtensions</a></h2>
 <p>Additional Firefox extensions to be installed for the user.</p>
 <p><em>Type:</em>
-null or (function that evaluates to a(n) list of package)</p>
+function that evaluates to a(n) list of package</p>
 <p><em>Default:</em></p>
-<pre><code class="language-nix">null
+<pre><code class="language-nix">_: [ ]
 </code></pre>
 <p><em>Example:</em></p>
 <pre><code class="language-nix">exts: with exts; [ grammarly ];
@@ -871,9 +871,9 @@ signed integer</p>
 <h2 id="chadextrapackages"><a class="header" href="#chadextrapackages">chad.extraPackages</a></h2>
 <p>Additional nixpkgs packages to be accessible for the user.</p>
 <p><em>Type:</em>
-null or (function that evaluates to a(n) list of package)</p>
+function that evaluates to a(n) list of package</p>
 <p><em>Default:</em></p>
-<pre><code class="language-nix">null
+<pre><code class="language-nix">_: [ ]
 </code></pre>
 <p><em>Example:</em></p>
 <pre><code class="language-nix">pkgs: with pkgs; [ cowsay ];
