@@ -49,6 +49,16 @@ in
           chadLib
           ;
       };
+      on-window-detected = chadLib.core.map (
+        { app, title }:
+        {
+          "if" = {
+            app-name-regex-substring = app;
+            window-title-regex-substring = title;
+          };
+          run = "layout floating";
+        }
+      ) cfg.manageWindows.exclusions;
     };
   };
 }

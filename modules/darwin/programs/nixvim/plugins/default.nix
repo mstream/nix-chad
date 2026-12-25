@@ -1,7 +1,6 @@
 {
   imports = [
     ./arrow.nix
-    ./barbar.nix
     ./cmp/default.nix
     ./codecompanion.nix
     ./comment.nix
@@ -17,17 +16,13 @@
     ./lsp-format.nix
     ./lsp-status.nix
     ./lspkind.nix
-    ./lspsaga.nix
     ./lualine
     ./luasnip.nix
     ./neoscroll.nix
-    ./none-ls.nix
     ./notify.nix
-    ./nvim-lightbulb.nix
     ./telescope
     ./treesitter.nix
     ./treesitter-context.nix
-    ./treesitter-refactor.nix
     ./treesitter-textobjects
     ./trouble.nix
     ./web-devicons.nix

@@ -28,17 +28,6 @@
             + " $filename";
           ext = ".lua";
         };
-        markdown-link-check = {
-          cmd =
-            chadLib.bash.command {
-              flags = [
-                "verbose"
-              ];
-              program = "${pkgs.markdown-link-check}/bin/markdown-link-check";
-            }
-            + " $filename || echo 'disabling because multiple issues'";
-          ext = ".md";
-        };
         shellcheck = {
           cmd =
             chadLib.bash.command { program = "${pkgs.shellcheck}/bin/shellcheck"; }

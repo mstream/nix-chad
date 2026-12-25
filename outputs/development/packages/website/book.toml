@@ -2,7 +2,7 @@
 authors = ["mstream"]
 language = "en"
 src = "src"
-title = "PureScript JSON Schema"
+title = "Nix Chad"
 
 [build]
 build-dir = "book"

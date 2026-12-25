@@ -31,7 +31,6 @@ in
           Uses own emulation of multiple desktops/spaces.
         '';
       };
-      # TODO: migrate from yabai to aerospace
       exclusions = mkOption {
         type = with chadLib.types; listOf (submodule windowExclusionModule);
         default = [ ];
@@ -42,11 +41,12 @@ in
           }
         ];
         description = ''
-          List of application names for which automatic 
-          window management should not be performed.
-          It can be figured out using this command:
+          List of windows which should be floating instead of being
+          managed automatically.
+          Application names and window titles can be figured out using
+          this command:
           ```shell
-            yabai -m query --windows
+            aerospace list-windows --all
           ```
         '';
       };

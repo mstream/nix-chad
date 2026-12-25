@@ -35,7 +35,7 @@
                   url = "https://search.nixos.org/packages";
                 }
                 {
-                  name = "Nix User Repositiories";
+                  name = "Nix User Repositories";
                   keyword = "nur";
                   tags = [ "nix" ];
                   url = "https://nur.nix-community.org/";

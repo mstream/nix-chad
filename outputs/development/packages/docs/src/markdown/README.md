@@ -105,7 +105,7 @@ it is highly recommended to:**
 
 ## Updating
 
-To stay up-to-date witch changes to Nix Chad, run periodically:
+To stay up-to-date with changes to Nix Chad, run periodically:
 
 ```bash
 nix flake update

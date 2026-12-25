@@ -17,6 +17,13 @@ in
         ${kms.categorized.goTo.suffixes.nextProblem} = "goto_next";
         ${kms.categorized.goTo.suffixes.previousProblem} = "goto_prev";
       };
+      lspBuf = {
+        ${kms.categorized.goTo.suffixes.declaration} = "declaration";
+        ${kms.categorized.goTo.suffixes.definition} = "definition";
+        ${kms.categorized.goTo.suffixes.implementation} = "implementation";
+        ${kms.categorized.refactor.suffixes.name} = "rename";
+        ${kms.uncategorized.showSymbolInfo} = "hover";
+      };
     };
     servers = {
       bashls.enable = true;

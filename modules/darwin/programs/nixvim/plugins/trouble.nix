@@ -1,9 +1,3 @@
-{ config, ... }:
-let
-  cfg = config.chad;
-  kms = cfg.editor.keyMappings;
-
-in
 {
   programs.nixvim.plugins.trouble = {
     enable = true;
@@ -14,9 +8,6 @@ in
       focus = false;
       follow = true;
       indent_guides = true;
-      keys = with kms.categorized.debug.suffixes; {
-        ${toggleDiagnosticsWindow} = "toggle_preview";
-      };
       max_items = 200;
       multiline = true;
       restore = true;
