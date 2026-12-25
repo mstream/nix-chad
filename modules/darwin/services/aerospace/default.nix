@@ -26,6 +26,7 @@ in
       accordion-padding = 90;
       after-startup-command = [ "layout tiles" ];
       automatically-unhide-macos-hidden-apps = true;
+      config-version = 2;
       default-root-container-layout = "tiles";
       default-root-container-orientation = "auto";
       enable-normalization-flatten-containers = true;
@@ -59,6 +60,10 @@ in
           run = "layout floating";
         }
       ) cfg.manageWindows.exclusions;
+      # Keep in sync with the workspaces used in ./binding
+      persistent-workspaces = chadLib.core.map chadLib.core.toString (
+        chadLib.lists.range 1 9
+      );
     };
   };
 }
