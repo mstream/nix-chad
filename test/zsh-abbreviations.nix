@@ -14,6 +14,18 @@ let
   ];
 in
 {
+  convertingToAliases = {
+    expected = {
+      noPlaceholder = "git diff";
+      trailingPlaceholder = "git add";
+    };
+    expr = zshAbbreviations.toAliases {
+      attachedPlaceholder = "nix run nixpkgs#%";
+      innerPlaceholder = "docker build -t \"%\" %";
+      noPlaceholder = "git diff";
+      trailingPlaceholder = "git add %";
+    };
+  };
   mergingAbbreviations = {
     expected = {
       a = "a";

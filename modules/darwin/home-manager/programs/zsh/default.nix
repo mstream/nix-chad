@@ -9,6 +9,7 @@ let
   inherit (import ./abbreviations.nix { inherit lib; })
     defaultAbbreviations
     mergeAbbreviations
+    toAliases
     ;
 
   cfg = osConfig.chad;
@@ -120,7 +121,9 @@ in
         };
       };
       sessionVariables = { };
-      shellAliases = lib.optionalAttrs cfg.terminal.abbreviations.enable abbreviations;
+      shellAliases = lib.optionalAttrs cfg.terminal.abbreviations.enable (
+        toAliases abbreviations
+      );
       shellGlobalAliases = { };
       syntaxHighlighting = {
         enable = true;
