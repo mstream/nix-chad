@@ -1,7 +1,11 @@
-{ chadLib, inputs, ... }:
+{
+  chadLib,
+  flake-parts-lib,
+  inputs,
+  self,
+  ...
+}:
 let
-  nixosVersion = inputs.nixpkgs.lib.trivial.release;
-
   makeChadOutputs =
     { config, system }:
     {
@@ -17,14 +21,28 @@ let
       };
 
       darwinConfigurations.macbook.${system} =
-        (import ./darwin.nix).makeSystem inputs chadLib system nixosVersion
-          config;
+        inputs.nix-darwin.lib.darwinSystem
+          {
+            modules = [
+              self.darwinModules.default
+              {
+                chad = config;
+                nixpkgs.hostPlatform = system;
+              }
+            ];
+          };
     };
 
   supportedDarwinSystems = [ "aarch64-darwin" ];
 in
 {
+  imports = [ inputs.nix-darwin.flakeModules.default ];
+
   flake = {
+    darwinModules.default =
+      flake-parts-lib.importApply ../../modules/darwin
+        { inherit chadLib inputs; };
+
     lib.chad =
       config:
       chadLib.attrsets.generate supportedDarwinSystems (

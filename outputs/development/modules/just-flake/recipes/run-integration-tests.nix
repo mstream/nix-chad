@@ -25,6 +25,10 @@
     nix flake update
     ${nixBuildCommand ".#{{conf_attr}}"}
 
+    cd "{{repo_root}}/examples/module"
+    nix flake update
+    ${nixBuildCommand ".#darwinConfigurations.macbook.system"}
+
     cd "$(mktemp -d)"
     nix flake init --template "{{repo_root}}"
     sed "s%github:{{github_repo}}/main%git+file:{{repo_root}}?shallow=1%g" flake.nix >tmp.nix && mv tmp.nix flake.nix

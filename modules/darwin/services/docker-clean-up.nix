@@ -1,6 +1,6 @@
 {
-  chadLib,
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -37,7 +37,7 @@ let
   };
 in
 {
-  config = chadLib.modules.mkIf cfg.docker.cleanUp.enable {
+  config = lib.mkIf cfg.docker.cleanUp.enable {
     launchd.user.agents.docker-clean-up = {
       serviceConfig = {
         LowPriorityIO = true;

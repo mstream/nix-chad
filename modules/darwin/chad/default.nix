@@ -1,7 +1,7 @@
 {
   chadLib,
   config,
-  nixosVersion,
+  lib,
   ...
 }:
 let
@@ -71,7 +71,7 @@ in
     moveRightKey = universalKeyOption "l";
     moveUpKey = universalKeyOption "k";
     nixpkgsReleaseVersion = mkOption {
-      default = nixosVersion;
+      default = lib.trivial.release;
       type = with chadLib.types; str;
       readOnly = true;
       visible = false;
