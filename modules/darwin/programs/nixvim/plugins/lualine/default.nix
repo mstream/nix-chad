@@ -25,14 +25,15 @@ in
     settings = {
       options = {
         always_divide_middle = false;
-        globalStatus = true;
+        globalstatus = true;
         icons_enabled = true;
         refresh = {
           statusline = refreshInterval;
           tabline = refreshInterval;
           winbar = refreshInterval;
         };
-        theme = "catppuccin";
+        # Follows the flavour of the color scheme
+        theme = "catppuccin-nvim";
       };
 
       sections =
