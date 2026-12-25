@@ -5,15 +5,15 @@ let
   actions = chadLib.enum.create {
     mappings = {
       value = {
-        moveNodeToWorkspace = "workspace";
-        switchToWorkspace = "move-node-to-workspace";
+        moveNodeToWorkspace = "move-node-to-workspace";
+        switchToWorkspace = "workspace";
       };
     };
     memberNames = [
       "moveNodeToWorkspace"
       "switchToWorkspace"
     ];
-    name = "modeGroups";
+    name = "aerospaceActions";
   };
 
   genGapSizeAttrs =
