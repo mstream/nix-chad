@@ -34,7 +34,7 @@ in
       java_language_server.enable = true;
       jqls.enable = true;
       jsonls.enable = true;
-      ltex.enable = true;
+      ltex_plus.enable = true;
       lua_ls.enable = true;
       nixd = {
         autostart = true;

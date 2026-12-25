@@ -13,16 +13,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Set up Nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
             substituters = https://cache.nixos.org/
-          nix_path: nixpkgs=channel:nixos-26.05
+          nix_path: nixpkgs=channel:nixos-26.11
       - name: Run tests and linters
         run: nix develop --command just validate-project
       - name: Generate documentation markdown documents

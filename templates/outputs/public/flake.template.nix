@@ -4,7 +4,7 @@
   inputs = {
     nix-darwin = {
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:LnL7/nix-darwin?rev=$NIX_DARWIN";
+      url = "github:nix-darwin/nix-darwin?rev=$NIX_DARWIN";
     };
     flake-parts = {
       inputs.nixpkgs-lib.follows = "nixpkgs";

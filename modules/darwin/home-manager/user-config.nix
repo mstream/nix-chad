@@ -87,7 +87,6 @@ in
     ./programs/bat
     ./programs/direnv
     ./programs/firefox
-    ./programs/antigravity-cli
     ./programs/git
     ./programs/gpg
     ./programs/jq
