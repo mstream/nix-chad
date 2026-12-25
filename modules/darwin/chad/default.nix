@@ -26,6 +26,18 @@ in
   ];
 
   options.chad = {
+    extraFonts = lib.mkOption {
+      type = with lib.types; functionTo (listOf package);
+      default = _: [ ];
+      defaultText = lib.literalExpression "_: [ ]";
+      example = lib.literalExpression ''
+        pkgs: [ pkgs.nerd-fonts.fira-code ];
+      '';
+      description = ''
+        Additional fonts to be installed, besides the one used by the
+        terminal.
+      '';
+    };
     extraPackages = lib.mkOption {
       type = with lib.types; functionTo (listOf package);
       default = _: [ ];
