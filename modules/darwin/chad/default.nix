@@ -68,13 +68,6 @@ in
     moveLeftKey = universalKeyOption "h";
     moveRightKey = universalKeyOption "l";
     moveUpKey = universalKeyOption "k";
-    nixpkgsReleaseVersion = lib.mkOption {
-      default = lib.trivial.release;
-      type = lib.types.str;
-      readOnly = true;
-      visible = false;
-      example = "24.05";
-    };
     scrollDownKey = universalKeyOption "d";
     scrollUpKey = universalKeyOption "u";
     selectNextKey = universalKeyOption "n";
