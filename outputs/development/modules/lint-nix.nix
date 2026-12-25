@@ -55,7 +55,7 @@
         src = ../../..;
       };
 
-      individualLintPackages =
+      lintChecks =
         chadLib.attrsets.generate (chadLib.attrsets.attrsToList bundle.lints)
           (
             { name, value }:
@@ -65,8 +65,8 @@
           );
     in
     {
-      packages = chadLib.attrsets.merge individualLintPackages {
-        lint-all = bundle.all-lints;
-      };
+      checks = lintChecks;
+      # Lets all of them be built at once, without running other checks.
+      packages.lint-all = bundle.all-lints;
     };
 }

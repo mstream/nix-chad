@@ -1,42 +1,5 @@
 {
   "nodes": {
-    "flake-compat": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1765121682,
-        "narHash": "sha256-4VBOP18BFeiPkyhy9o4ssBNQEvfvv1kXkasAYd0+rrA=",
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "rev": "65f23138d8d09a92e30f1e5c87611b23ef451bf3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "edolstra",
-        "repo": "flake-compat",
-        "type": "github"
-      }
-    },
-    "flake-parts": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796169493,
-        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
-        "type": "github"
-      }
-    },
     "just-flake": {
       "locked": {
         "lastModified": 1713316411,
@@ -131,61 +94,12 @@
         "type": "github"
       }
     },
-    "nur": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798121119,
-        "narHash": "sha256-ggyshfwXLicCqehvdZuYIuy7/77JiBicjTLuFm0h9B8=",
-        "owner": "nix-community",
-        "repo": "NUR",
-        "rev": "8371fb5120ce8b128514b53c12df5998ace8fa8b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "NUR",
-        "rev": "8371fb5120ce8b128514b53c12df5998ace8fa8b",
-        "type": "github"
-      }
-    },
-    "purescript-overlay": {
-      "inputs": {
-        "flake-compat": "flake-compat",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795974043,
-        "narHash": "sha256-wqNcEgDkOT98DdkhRimiYpVt/qbm9P7B8YGPMxeZ/RY=",
-        "owner": "thomashoneyman",
-        "repo": "purescript-overlay",
-        "rev": "dd87c6d6db56d4af298ccdf46c9bb50df2a4570d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "thomashoneyman",
-        "repo": "purescript-overlay",
-        "rev": "dd87c6d6db56d4af298ccdf46c9bb50df2a4570d",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
-        "flake-parts": "flake-parts",
         "just-flake": "just-flake",
         "lint-nix": "lint-nix",
         "nix-unit": "nix-unit",
         "nixpkgs": "nixpkgs",
-        "nur": "nur",
-        "purescript-overlay": "purescript-overlay",
         "treefmt-nix": "treefmt-nix"
       }
     },

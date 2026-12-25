@@ -10,6 +10,7 @@
     ./just-flake
     ./lint-nix.nix
     ./nix-unit.nix
+    ./tests.nix
     ./treefmt-nix.nix
   ];
   perSystem =
