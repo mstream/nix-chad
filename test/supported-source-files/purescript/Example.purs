@@ -1,11 +1,11 @@
 module Example where
 
-b :: Boolean
+b ∷ Boolean
 b = true
 
-n :: Number
+n ∷ Number
 n = 1.0
 
-s :: String
+s ∷ String
 s = "abc"
 

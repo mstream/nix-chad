@@ -7,6 +7,7 @@
 {
   imports = [
     ./dev-shells.nix
+    ./formatting-test.nix
     ./just-flake
     ./lint-nix.nix
     ./nix-unit.nix
