@@ -75,8 +75,6 @@ in
       unsetopt BG_NICE
       ${cfg.terminal.zshInitExtra}
     '';
-    initExtraBeforeCompInit = "";
-    initExtraFirst = "";
     localVariables = { };
     loginExtra = ''
       unsetopt BG_NICE

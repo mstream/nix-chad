@@ -12,6 +12,7 @@ let
         drv = import ../packages/switch {
           inherit system;
           pkgs = import inputs.nixpkgs { inherit system; };
+          userName = config.user.name;
         };
       };
 

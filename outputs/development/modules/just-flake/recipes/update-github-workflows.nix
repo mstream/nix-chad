@@ -9,10 +9,10 @@
     generation
   ];
   script = ''
-    ACTIONS_CHECKOUT="4"
+    ACTIONS_CHECKOUT="7"
     export ACTIONS_CHECKOUT
 
-    CACHIX_INSTALL_NIX_ACTION="30"
+    CACHIX_INSTALL_NIX_ACTION="32"
     export CACHIX_INSTALL_NIX_ACTION
 
     NIXOS="${nixOsVersion}"
