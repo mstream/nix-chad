@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2c0bc33d.js";
+            window.path_to_searchindex_js = "searchindex-ee132dfe.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -968,6 +968,22 @@ signed integer</p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
 </ul>
+<h2 id="chadextrafonts"><a class="header" href="#chadextrafonts">chad.extraFonts</a></h2>
+<p>Additional fonts to be installed, besides the one used by the
+terminal.</p>
+<p><em>Type:</em>
+function that evaluates to a(n) list of package</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">_: [ ]
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">pkgs: [ pkgs.nerd-fonts.fira-code ];
+
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad">&lt;nix-chad/modules/darwin/chad&gt;</a></li>
+</ul>
 <h2 id="chadextrapackages"><a class="header" href="#chadextrapackages">chad.extraPackages</a></h2>
 <p>Additional nixpkgs packages to be accessible for the user.</p>
 <p><em>Type:</em>
@@ -1246,7 +1262,11 @@ boolean</p>
 <h2 id="chadterminalabbreviationsextraabbreviations"><a class="header" href="#chadterminalabbreviationsextraabbreviations">chad.terminal.abbreviations.extraAbbreviations</a></h2>
 <p>An attribute set that maps aliases (the top level attribute names
 in this option) to abbreviations. Abbreviations are expanded with
-the longer phrase after they are entered.</p>
+the longer phrase after they are entered.
+The “%” character marks a place for the cursor.
+When only Open Source software is allowed, plain aliases are used
+instead. The placeholder is skipped if it is the last word, and
+abbreviations which have it anywhere else are not available.</p>
 <p><em>Type:</em>
 attribute set of string</p>
 <p><em>Default:</em></p>
