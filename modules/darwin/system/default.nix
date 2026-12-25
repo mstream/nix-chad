@@ -1,7 +1,4 @@
-{
-  config,
-  ...
-}:
+{ config, lib, ... }:
 let
   cfg = config.chad;
 in
@@ -9,16 +6,14 @@ in
   config = {
     system = {
       keyboard = {
-        enableKeyMapping = false;
-        # Surprisingly, this public option is ignored as it can't be set by a user (based on the implementation)...
-        # it sounds like something that may be corrected in further versions.
-        # Temporarily, I am replacing it with a custom script in ZSH.
-        #remapCapsLockToEscape = remapCapsLock;
-        #userKeyMapping = if remapLeftArrow then [{
-        #  HIDKeyboardModifierMappingSrc = 30064771152;
-        #  HIDKeyboardModifierMappingDst = 30064771300;
-        #}] else
-        #  [ ];
+        enableKeyMapping = true;
+        remapCapsLockToEscape = cfg.keyboard.remapCapsLock;
+        userKeyMapping = lib.optional cfg.keyboard.remapLeftArrow {
+          # Left Arrow
+          HIDKeyboardModifierMappingSrc = 30064771152;
+          # Right Control
+          HIDKeyboardModifierMappingDst = 30064771300;
+        };
       };
       primaryUser = cfg.user.name;
       stateVersion = 4;

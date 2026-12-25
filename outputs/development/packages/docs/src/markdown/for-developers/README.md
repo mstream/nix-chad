@@ -14,7 +14,7 @@ to guarantee that they share the same versions, use these rules:
 
 1. If the input repository uses tags - use them.
 1. If the input repository does not use tags - use commit hashes.
-1. For `nixpkgs` use commit hashes from the branch which is appropriate for this project, namely `nixpkgs-{NIXOS_RELEASE_VERSION}-darwin`.
+1. For `nixpkgs` use commit hashes from the branch which is appropriate for this project, namely `nixos-${NIXOS_RELEASE_VERSION}`.
 1. For `home-manager` use commit hashes from the branch which corresponds to the `nixpkgs` version, namely `release-${NIXOS_RELEASE_VERSION}`.
 1. For `nix-darwin` use commit hashes from the branch which corresponds to the `nixpkgs` version, namely `nix-darwin-${NIXOS_RELEASE_VERSION}`.
 1. For `nixvim` use commit hashes from the branch which corresponds to the `nixpkgs` version, namely `nixos-${NIXOS_RELEASE_VERSION}`.

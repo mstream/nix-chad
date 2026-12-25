@@ -27,19 +27,8 @@ in
       checkConfig = true;
       linux-builder.enable = cfg.initialSetup;
       package = pkgs.nix;
+      # nix-darwin adds an entry for the nixpkgs used to build the system
       registry = {
-        nixpkgs = {
-          from = {
-            id = "nixpkgs";
-            type = "indirect";
-          };
-          to = {
-            owner = "NixOS";
-            ref = "release-${cfg.nixpkgsReleaseVersion}";
-            repo = "nixpkgs";
-            type = "github";
-          };
-        };
         nixpkgs-unstable = {
           from = {
             id = "nixpkgs-unstable";
