@@ -1477,6 +1477,40 @@ signed integer
 
 
 
+## chad\.extraFonts
+
+
+
+Additional fonts to be installed, besides the one used by the
+terminal\.
+
+
+
+*Type:*
+function that evaluates to a(n) list of package
+
+
+
+*Default:*
+
+```nix
+_: [ ]
+```
+
+
+
+*Example:*
+
+```nix
+pkgs: [ pkgs.nerd-fonts.fira-code ];
+
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad)
+
+
+
 ## chad\.extraPackages
 
 
@@ -2054,6 +2088,10 @@ true
 An attribute set that maps aliases (the top level attribute names
 in this option) to abbreviations\. Abbreviations are expanded with
 the longer phrase after they are entered\.
+The “%” character marks a place for the cursor\.
+When only Open Source software is allowed, plain aliases are used
+instead\. The placeholder is skipped if it is the last word, and
+abbreviations which have it anywhere else are not available\.
 
 
 
