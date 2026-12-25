@@ -93,7 +93,7 @@ in
             ];
           }
           {
-            title = "Nix Chad";
+            name = "Nix Chad";
             url = "https://github.com/mstream/nix-chad";
           }
         ];
