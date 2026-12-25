@@ -14,20 +14,6 @@ let
 
   cfg = osConfig.chad;
 
-  capsLockRemap = {
-    HIDKeyboardModifierMappingSrc = 30064771129;
-    HIDKeyboardModifierMappingDst = 30064771113;
-  };
-
-  leftArrowRemap = {
-    HIDKeyboardModifierMappingSrc = 30064771152;
-    HIDKeyboardModifierMappingDst = 30064771300;
-  };
-
-  userKeyMapping =
-    lib.optional cfg.keyboard.remapLeftArrow leftArrowRemap
-    ++ lib.optional cfg.keyboard.remapCapsLock capsLockRemap;
-
   abbreviations = mergeAbbreviations [
     defaultAbbreviations
     cfg.terminal.abbreviations.extraAbbreviations
@@ -147,7 +133,6 @@ in
       '';
       initContent = ''
         ${defaultInitText}
-        hidutil property --set '{"UserKeyMapping":${builtins.toJSON userKeyMapping}}' > /dev/null
         unsetopt BG_NICE
         ${cfg.terminal.zshInitExtra}
       '';
