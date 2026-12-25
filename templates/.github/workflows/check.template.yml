@@ -6,8 +6,7 @@ on:
   push:
     branches: [main]
 permissions:
-  packages: write
-  contents: write
+  contents: read
 jobs:
   linting-and-testing:
     runs-on: ubuntu-$UBUNTU
@@ -31,9 +30,28 @@ jobs:
         run: nix develop --command just check-generation
       - name: Generate documentation website
         run: nix build .#website
-      - name: Deploy to GitHub Pages
+      - name: Upload documentation website
         if: github.event_name == 'push'
+        uses: actions/upload-artifact@v$ACTIONS_UPLOAD_ARTIFACT
+        with:
+          name: website
+          path: ./result/html/
+          if-no-files-found: error
+          retention-days: 1
+  website-deployment:
+    if: github.event_name == 'push'
+    needs: linting-and-testing
+    runs-on: ubuntu-$UBUNTU
+    permissions:
+      contents: write
+    steps:
+      - name: Download documentation website
+        uses: actions/download-artifact@v$ACTIONS_DOWNLOAD_ARTIFACT
+        with:
+          name: website
+          path: ./website/
+      - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v$PEACEIRIS_ACTIONS_GH_PAGES
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./result/html/
+          publish_dir: ./website/
