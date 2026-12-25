@@ -5,7 +5,11 @@
   ];
   perSystem = _: {
     treefmt = {
-      projectRootFile = ".git/config";
+      programs.nixfmt = {
+        enable = true;
+        width = 72;
+      };
+      projectRootFile = "flake.nix";
     };
   };
 }
