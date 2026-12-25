@@ -31,7 +31,7 @@ let
   moveNodeToWorkspace =
     indexKey:
     let
-      actionRep = actions.mapTo.value actions.members.switchToWorkspace;
+      actionRep = actions.mapTo.value actions.members.moveNodeToWorkspace;
       indexKeyRep = showOtherKey indexKey;
     in
     "${actionRep} ${indexKeyRep}";
@@ -39,7 +39,7 @@ let
   switchToWorkspace =
     indexKey:
     let
-      actionRep = actions.mapTo.value actions.members.moveNodeToWorkspace;
+      actionRep = actions.mapTo.value actions.members.switchToWorkspace;
       indexKeyRep = showOtherKey indexKey;
     in
     "${actionRep} ${indexKeyRep}";
