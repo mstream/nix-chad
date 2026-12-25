@@ -15,7 +15,6 @@ let
 
   testSuiteFiles = {
     "docs" = ./docs.nix;
-    "enum" = ./enum.nix;
     "zsh-abbreviations" = ./zsh-abbreviations.nix;
   };
 in

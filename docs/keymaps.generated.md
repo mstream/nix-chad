@@ -20,13 +20,13 @@ Switch to Tab mode - Ctrl t
 
 Close currently focused pane - x
 
-Move focus to a pane to the left - j
+Move focus to a pane below - j
 
 Move focus to a pane to the left - h
 
 Move focus to a pane to the right - l
 
-Move focus to a pane to the left - k
+Move focus to a pane above - k
 
 Create a new pane - n
 
@@ -90,13 +90,13 @@ Switch between two most recently used tabs - Tab
 
 Close currently focused pane - Alt x
 
-Move focus to a pane to the left - Alt j
+Move focus to a pane below - Alt j
 
 Move focus to a pane to the left - Alt h
 
 Move focus to a pane to the right - Alt l
 
-Move focus to a pane to the left - Alt k
+Move focus to a pane above - Alt k
 
 Create a new pane - Alt n
 
@@ -149,8 +149,6 @@ Git commits - &lt;leader&gt;fgc
 Git local changes - &lt;leader&gt;fgl
 
 Git stashed changes - &lt;leader&gt;fgs
-
-implementations - &lt;leader&gt;fi
 
 Vim buffers - &lt;leader&gt;fvb
 

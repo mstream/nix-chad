@@ -168,10 +168,6 @@ in
         suffix = "gs";
         description = "Git stashed changes";
       };
-      implementations = {
-        suffix = "i";
-        description = "implementations";
-      };
       vimBuffers = {
         suffix = "vb";
         description = "Vim buffers";

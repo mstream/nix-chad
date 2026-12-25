@@ -1,7 +1,6 @@
 {
   aerial = false;
   alpha = false;
-  #barbar = true;
   beacon = false;
   blink = false;
   cmp = true;

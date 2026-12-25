@@ -45,8 +45,8 @@ in
         ProgramArguments = [ "${script}/bin/docker-clean-up" ];
         StandardErrorPath = logFilePath;
         StandardOutPath = logFilePath;
-        # Avoid overlapping with Nix store optimisation (minute 0)
-        # and garbage collection (minute 30).
+        # Avoid starting together with the daily Nix garbage collection
+        # (3:00) and store optimisation (4:00).
         StartCalendarInterval = [
           { Minute = 15; }
           { Minute = 45; }

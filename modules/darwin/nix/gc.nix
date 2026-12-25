@@ -2,7 +2,8 @@ _: {
   nix.gc = {
     automatic = true;
     interval = {
-      Minute = 30;
+      Hour = 3;
+      Minute = 0;
     };
     options = "--delete-older-than 28d";
   };

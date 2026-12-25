@@ -5,7 +5,7 @@
 }:
 let
   cfg = osConfig.chad;
-  propertiaryPackages = [ ];
+  proprietaryPackages = [ ];
   otherPackages =
     with pkgs;
     [
@@ -21,7 +21,7 @@ let
       tree
       unixtools.watch
     ]
-    ++ (if cfg.software.openSourceOnly then [ ] else propertiaryPackages);
+    ++ (if cfg.software.openSourceOnly then [ ] else proprietaryPackages);
   customPackages =
     if cfg.extraPackages == null then [ ] else cfg.extraPackages pkgs;
   userDefinedDirectories =
@@ -85,14 +85,12 @@ in
   imports = [
     ./programs/alacritty
     ./programs/bat
-    ./programs/codex
     ./programs/direnv
     ./programs/firefox
     ./programs/antigravity-cli
     ./programs/git
     ./programs/gpg
     ./programs/jq
-    ./programs/opencode
     ./programs/password-store
     ./programs/vscode
     ./programs/zellij
