@@ -136,7 +136,7 @@ chadLib.functions.compose [
         env_var_or_default("CI", "false")
       '';
       conf_attr = ''
-        "darwinConfigurations.macbook.aarch64-darwin.system"
+        "darwinConfigurations.macbook.system"
       '';
       github_repo = ''
         "mstream/nix-chad"
