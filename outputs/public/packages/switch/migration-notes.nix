@@ -9,7 +9,10 @@
 { pkgs, userName, ... }:
 pkgs.writeShellApplication {
   name = "migration-notes";
-  runtimeInputs = [ pkgs.coreutils ];
+  runtimeInputs = with pkgs; [
+    coreutils
+    gnugrep
+  ];
   text = ''
     # 2026-12, NixOS 26.11: Firefox data directory has changed
     firefox_profile() {
@@ -53,7 +56,24 @@ pkgs.writeShellApplication {
     EOF
     }
 
+    # 2026-12: hooks of cloned repositories are no longer trusted
+    git_hooks() {
+      if ! grep --quiet 'hooksPath = "\?\.githooks' "$HOME/.config/git/config" 2>/dev/null; then
+        return
+      fi
+      cat <<'EOF'
+    * Git does not run hooks from .githooks directories anymore
+
+      It allowed any cloned repository to execute its code. To use the
+      hooks of a repository which you trust, run inside of it:
+
+        git config core.hooksPath .githooks
+
+    EOF
+    }
+
     firefox_profile
     antigravity_policy
+    git_hooks
   '';
 }
