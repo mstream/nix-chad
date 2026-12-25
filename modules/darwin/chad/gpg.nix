@@ -1,10 +1,9 @@
 { lib, ... }:
-with lib;
 {
   options = {
     chad.gpg = {
-      defaultKey = mkOption {
-        type = types.nullOr types.str;
+      defaultKey = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
         default = null;
         example = "BE318F09150F6CB0724FFEC0319EE1D7FC029354";
         description = ''

@@ -1,33 +1,33 @@
-{ chadLib, ... }:
+{ lib, ... }:
 let
   gitIdentityModule = {
-    options = with chadLib.options; {
-      repositoryUrl = mkOption {
+    options = {
+      repositoryUrl = lib.mkOption {
         description = ''
           Git repository URL.
         '';
-        type = with chadLib.types; str;
+        type = lib.types.str;
       };
-      sshKeyPath = mkOption {
+      sshKeyPath = lib.mkOption {
         description = ''
           Path to a SSH private key.
         '';
-        type = with chadLib.types; str;
+        type = lib.types.str;
       };
-      userEmail = mkOption {
+      userEmail = lib.mkOption {
         description = ''
           Key.
         '';
-        type = with chadLib.types; str;
+        type = lib.types.str;
       };
     };
   };
 in
 {
-  options = with chadLib.options; {
+  options = {
     chad.git = {
-      alternativeGitIdentities = mkOption {
-        type = with chadLib.types; listOf (submodule gitIdentityModule);
+      alternativeGitIdentities = lib.mkOption {
+        type = with lib.types; listOf (submodule gitIdentityModule);
         default = [ ];
         example = [
           {

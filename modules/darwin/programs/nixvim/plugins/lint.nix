@@ -1,6 +1,6 @@
 {
-  chadLib,
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -45,14 +45,14 @@ in
           commitLintConfigHomePath
           "--strict"
         ];
-        cmd = chadLib.meta.getExe pkgs.commitlint;
+        cmd = lib.getExe pkgs.commitlint;
         stdin = true;
       };
       statix = {
-        cmd = chadLib.meta.getExe pkgs.statix;
+        cmd = lib.getExe pkgs.statix;
       };
       vale = {
-        cmd = chadLib.meta.getExe pkgs.vale;
+        cmd = lib.getExe pkgs.vale;
       };
     };
     lintersByFt = {

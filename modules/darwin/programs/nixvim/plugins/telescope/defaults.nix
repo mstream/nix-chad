@@ -2,6 +2,7 @@
   actions,
   chadLib,
   kms,
+  lib,
   ...
 }:
 let
@@ -22,7 +23,7 @@ let
     chadLib.lua.render luaCode;
 
   defaultMappingsOverride =
-    chadLib.attrsets.concatMapAttrs
+    lib.concatMapAttrs
       (sequence: action: { ${sequence}.__raw = actionLuaSnippet action; })
       (
         with kms.uncategorized;

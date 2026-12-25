@@ -1,8 +1,8 @@
-{ chadLib, ... }:
+{ chadLib, lib, ... }:
 let
   showNonPrintableCharacterSymbolsMapping = chadLib.functions.compose [
-    (chadLib.attrsets.mapAttrsToList (name: symbol: "${name}:${symbol}"))
-    (chadLib.strings.concatStringsSep ",")
+    (lib.mapAttrsToList (name: symbol: "${name}:${symbol}"))
+    (lib.concatStringsSep ",")
   ];
 in
 showNonPrintableCharacterSymbolsMapping {

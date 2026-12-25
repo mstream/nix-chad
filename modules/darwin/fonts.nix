@@ -1,7 +1,7 @@
-{ chadLib, pkgs, ... }:
+{ lib, pkgs, ... }:
 let
-  nerdFonts = chadLib.core.filter chadLib.attrsets.isDerivation (
-    chadLib.attrsets.attrValues pkgs.nerd-fonts
+  nerdFonts = lib.filter lib.isDerivation (
+    lib.attrValues pkgs.nerd-fonts
   );
   otherFonts = [ ];
 in

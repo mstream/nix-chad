@@ -1,4 +1,9 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
   inherit (cfg.editor) documentWidth tabWidth;
@@ -19,7 +24,7 @@ in
     incsearch = true;
     laststatus = 3;
     list = true;
-    listchars = import ./list-chars.nix { inherit chadLib; };
+    listchars = import ./list-chars.nix { inherit chadLib lib; };
     number = true;
     relativenumber = isNumberingRelative;
     ruler = false;

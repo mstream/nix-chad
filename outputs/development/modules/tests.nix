@@ -1,7 +1,12 @@
-{ chadLib, chadLibBundle, ... }:
+{
+  chadLib,
+  chadLibBundle,
+  lib,
+  ...
+}:
 {
   flake.tests = {
     chadLib = chadLibBundle.tests;
-    project = import ../../../test { inherit chadLib; };
+    project = import ../../../test { inherit chadLib lib; };
   };
 }

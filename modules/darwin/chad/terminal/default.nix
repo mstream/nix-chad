@@ -1,20 +1,25 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
 in
 {
-  options = with chadLib.options; {
+  options = {
     chad.terminal = {
       abbreviations = {
-        enable = mkOption {
-          type = with chadLib.types; bool;
+        enable = lib.mkOption {
+          type = lib.types.bool;
           default = true;
           description = ''
             Enables expandable command abbreviations.
           '';
         };
-        extraAbbreviations = mkOption {
-          type = with chadLib.types; attrsOf str;
+        extraAbbreviations = lib.mkOption {
+          type = with lib.types; attrsOf str;
           default = { };
           example = {
             l = "less";
@@ -27,9 +32,9 @@ in
           '';
         };
       };
-      keyBindings = import ./key-bindings.nix { inherit chadLib; };
+      keyBindings = import ./key-bindings.nix { inherit lib; };
       keyMappings = import ./key-mappings.nix {
-        inherit chadLib;
+        inherit chadLib lib;
         inherit (cfg)
           moveDownKey
           moveLeftKey
@@ -41,8 +46,8 @@ in
           selectPreviousKey
           ;
       };
-      zshInitExtra = mkOption {
-        type = with chadLib.types; lines;
+      zshInitExtra = lib.mkOption {
+        type = lib.types.lines;
         default = "";
         example = ''
           export VAR1=val1  

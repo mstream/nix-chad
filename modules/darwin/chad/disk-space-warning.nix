@@ -1,24 +1,9 @@
-{ chadLib, config, ... }:
-let
-  cfg = config.chad.diskSpaceWarning;
-in
+{ lib, ... }:
 {
-  config = {
-    assertions = [
-      {
-        assertion = cfg.criticalBelowGB < cfg.warnBelowGB;
-        message = ''
-          chad.diskSpaceWarning.criticalBelowGB has to be lower than
-          chad.diskSpaceWarning.warnBelowGB.
-        '';
-      }
-    ];
-  };
-
-  options = with chadLib.options; {
+  options = {
     chad.diskSpaceWarning = {
-      criticalBelowGB = mkOption {
-        type = with chadLib.types; ints.positive;
+      criticalBelowGB = lib.mkOption {
+        type = lib.types.ints.positive;
         default = 10;
         example = 5;
         description = ''
@@ -27,8 +12,8 @@ in
           recently.
         '';
       };
-      enable = mkOption {
-        type = with chadLib.types; bool;
+      enable = lib.mkOption {
+        type = lib.types.bool;
         default = true;
         description = ''
           Check free disk space every hour and show a notification when it is
@@ -36,8 +21,8 @@ in
           Nothing is ever deleted.
         '';
       };
-      warnBelowGB = mkOption {
-        type = with chadLib.types; ints.positive;
+      warnBelowGB = lib.mkOption {
+        type = lib.types.ints.positive;
         default = 20;
         example = 40;
         description = ''

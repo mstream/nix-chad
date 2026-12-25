@@ -1,9 +1,9 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   cfg = config.chad;
 in
 {
-  config.system.defaults.dock = {
+  config.system.defaults.dock = lib.mapAttrs (_: lib.mkDefault) {
     appswitcher-all-displays = true;
     autohide = true;
     autohide-delay = 999.9;

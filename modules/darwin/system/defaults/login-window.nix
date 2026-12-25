@@ -1,5 +1,5 @@
-_: {
-  config.system.defaults.loginwindow = {
+{ lib, ... }: {
+  config.system.defaults.loginwindow = lib.mapAttrs (_: lib.mkDefault) {
     SHOWFULLNAME = true;
     autoLoginUser = "Off";
     DisableConsoleAccess = true;

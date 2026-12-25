@@ -1,6 +1,7 @@
 {
   chadLib,
   documentWidth,
+  lib,
   pkgs,
   ...
 }:
@@ -8,21 +9,21 @@ chadLib.enum.create {
   mappings = {
     config = {
       dhall = {
-        command = chadLib.meta.getExe pkgs.dhall;
+        command = lib.getExe pkgs.dhall;
         stdin = false;
       };
       googleJavaFormat = {
-        command = chadLib.meta.getExe pkgs.google-java-format;
+        command = lib.getExe pkgs.google-java-format;
       };
       nixfmt = {
         args = [
           "--width"
           (builtins.toString documentWidth)
         ];
-        command = chadLib.meta.getExe pkgs.nixfmt;
+        command = lib.getExe pkgs.nixfmt;
       };
       prettier = {
-        command = chadLib.meta.getExe pkgs.prettier;
+        command = lib.getExe pkgs.prettier;
       };
       pursTidy = {
         args = [
@@ -39,18 +40,18 @@ chadLib.enum.create {
           "--width"
           (builtins.toString documentWidth)
         ];
-        command = chadLib.meta.getExe pkgs.purs-tidy;
+        command = lib.getExe pkgs.purs-tidy;
       };
       ruff = {
         args = [
           "format"
           "-"
         ];
-        command = chadLib.meta.getExe pkgs.ruff;
+        command = lib.getExe pkgs.ruff;
         stdin = true;
       };
       shfmt = {
-        command = chadLib.meta.getExe pkgs.shfmt;
+        command = lib.getExe pkgs.shfmt;
       };
     };
 

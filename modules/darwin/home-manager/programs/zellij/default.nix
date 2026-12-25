@@ -1,4 +1,9 @@
-{ chadLib, osConfig, ... }:
+{
+  chadLib,
+  lib,
+  osConfig,
+  ...
+}:
 let
   cfg = osConfig.chad;
 
@@ -125,6 +130,7 @@ in
       disable_session_metadata = false;
       keybinds = import ./keybinds.nix {
         inherit
+          lib
           chadLib
           directions
           keys

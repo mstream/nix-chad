@@ -1,9 +1,9 @@
-{ chadLib, ... }:
+{ lib, ... }:
 let
   zshAbbreviations =
     import ../modules/darwin/home-manager/programs/zsh/abbreviations.nix
       {
-        inherit chadLib;
+        inherit lib;
       };
   mergedAbbreviations = zshAbbreviations.mergeAbbreviations [
     {

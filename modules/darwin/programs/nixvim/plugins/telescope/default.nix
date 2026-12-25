@@ -1,4 +1,9 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
   kms = cfg.editor.keyMappings;
@@ -75,7 +80,12 @@ in
     };
     keymaps = import ./keymaps.nix { inherit chadLib kms pickers; };
     settings.defaults = import ./defaults.nix {
-      inherit actions chadLib kms;
+      inherit
+        actions
+        chadLib
+        kms
+        lib
+        ;
     };
   };
 }

@@ -1,18 +1,16 @@
-{ chadLib, ... }:
+{ lib, ... }:
 let
   mergeAbbreviations =
     xs:
     let
-      duplicates = chadLib.core.attrNames (
-        chadLib.attrsets.filterAttrs (_: v: chadLib.core.length v > 1) (
-          chadLib.attrsets.zipAttrs xs
-        )
+      duplicates = lib.attrNames (
+        lib.filterAttrs (_: v: lib.length v > 1) (lib.zipAttrs xs)
       );
     in
-    (chadLib.trivial.throwIf (
-      chadLib.core.length duplicates > 0
-    ) "Duplicate abbreviations: ${chadLib.core.toString duplicates}")
-      (chadLib.attrsets.mergeAttrsList xs);
+    (lib.throwIf (
+      lib.length duplicates > 0
+    ) "Duplicate abbreviations: ${toString duplicates}")
+      (lib.mergeAttrsList xs);
   cd = {
     "\\-" = "cd -";
     "1" = "cd +1";

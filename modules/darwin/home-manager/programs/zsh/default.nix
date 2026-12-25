@@ -1,11 +1,11 @@
 {
-  chadLib,
   config,
+  lib,
   osConfig,
   ...
 }:
 let
-  inherit (import ./abbreviations.nix { inherit chadLib; })
+  inherit (import ./abbreviations.nix { inherit lib; })
     defaultAbbreviations
     mergeAbbreviations
     ;
@@ -23,8 +23,8 @@ let
   };
 
   userKeyMapping =
-    (if cfg.keyboard.remapLeftArrow then [ leftArrowRemap ] else [ ])
-    ++ (if cfg.keyboard.remapCapsLock then [ capsLockRemap ] else [ ]);
+    lib.optional cfg.keyboard.remapLeftArrow leftArrowRemap
+    ++ lib.optional cfg.keyboard.remapCapsLock capsLockRemap;
 
   abbreviations = mergeAbbreviations [
     defaultAbbreviations
@@ -143,8 +143,7 @@ in
       . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
     '';
     sessionVariables = { };
-    shellAliases =
-      if cfg.terminal.abbreviations.enable then abbreviations else { };
+    shellAliases = lib.optionalAttrs cfg.terminal.abbreviations.enable abbreviations;
     shellGlobalAliases = { };
     syntaxHighlighting = {
       enable = true;

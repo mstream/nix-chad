@@ -1,10 +1,11 @@
 {
   actions,
   chadLib,
+  lib,
   ...
 }:
 let
-  api = import ./api.nix { inherit actions chadLib; };
+  api = import ./api.nix { inherit actions chadLib lib; };
 
   keyIndexToKeyBindings = indexKey: {
     ${
@@ -34,13 +35,13 @@ let
       with api.actions; [ (moveNodeToWorkspace indexKey) ];
   };
 
-  workspaceIndexKeys = chadLib.core.map (
+  workspaceIndexKeys = map (
     index:
     let
-      indexRep = chadLib.core.toString index;
+      indexRep = toString index;
     in
     chadLib.constants.keys.others.members.${indexRep}
-  ) (chadLib.lists.range 1 9);
+  ) (lib.range 1 9);
 
   workspaceActions = chadLib.attrsets.generate workspaceIndexKeys keyIndexToKeyBindings;
 in

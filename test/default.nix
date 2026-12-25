@@ -1,9 +1,9 @@
-{ chadLib, ... }:
+{ chadLib, lib, ... }:
 let
   loadTestSuite =
     suiteTitle: path:
     let
-      suite = import path { inherit chadLib; };
+      suite = import path { inherit chadLib lib; };
     in
     chadLib.attrsets.foldlAttrs (
       acc: testTitle: test:

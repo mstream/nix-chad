@@ -14,12 +14,7 @@ let
     ;
   chadEvaluatedModules = chadLib.modules.evalModules {
     class = "chad";
-    modules = [
-      {
-        _module.check = false;
-      }
-      chadModulePath
-    ];
+    modules = [ chadModulePath ];
     specialArgs = { inherit chadLib; };
   };
   keymapsDocs = buildKeymapsDocs {

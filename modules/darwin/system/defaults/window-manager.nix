@@ -1,5 +1,5 @@
-_: {
-  config.system.defaults.WindowManager = {
+{ lib, ... }: {
+  config.system.defaults.WindowManager = lib.mapAttrs (_: lib.mkDefault) {
     AutoHide = false;
     AppWindowGroupingBehavior = true;
     EnableStandardClickToShowDesktop = false;

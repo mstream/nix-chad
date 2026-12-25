@@ -1,11 +1,14 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
   allNvimModeIds =
     with chadLib.constants.nvim;
-    chadLib.lists.map modes.mapTo.id (
-      chadLib.core.attrValues modes.members
-    );
+    map modes.mapTo.id (lib.attrValues modes.members);
 in
 {
   programs.nixvim.plugins.hardtime = {

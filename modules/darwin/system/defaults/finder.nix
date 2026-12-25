@@ -1,5 +1,5 @@
-_: {
-  config.system.defaults.finder = {
+{ lib, ... }: {
+  config.system.defaults.finder = lib.mapAttrs (_: lib.mkDefault) {
     _FXEnableColumnAutoSizing = true;
     _FXShowPosixPathInTitle = false;
     _FXSortFoldersFirst = true;

@@ -1,6 +1,7 @@
 {
   chadLib,
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -9,13 +10,13 @@ let
 
   shortcutsSpec =
     chadLib.attrsets.generate
-      (chadLib.core.attrValues chadLib.shortcuts.api.actions.members)
+      (lib.attrValues chadLib.shortcuts.api.actions.members)
       (
         actionName:
         let
           actionId = chadLib.shortcuts.api.actions.mapTo.id actionName;
           combinationSpec =
-            if chadLib.core.hasAttr actionName cfg.keyboard.shortcuts then
+            if builtins.hasAttr actionName cfg.keyboard.shortcuts then
               let
                 inherit (cfg.keyboard.shortcuts.${actionName}) modifierKeys otherKey;
               in
@@ -24,13 +25,13 @@ let
               chadLib.shortcuts.disabled;
         in
         {
-          ${chadLib.core.toString actionId} = combinationSpec;
+          ${toString actionId} = combinationSpec;
         }
       );
 
   shortcutsSpecFile = pkgs.writeTextFile {
     name = "shortcutsSpec.json";
-    text = chadLib.core.toJSON shortcutsSpec;
+    text = builtins.toJSON shortcutsSpec;
   };
 
   updateShortcutsScript = pkgs.writeScript "updateShortcuts.py" ''
