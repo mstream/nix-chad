@@ -46,7 +46,7 @@ in
           formatterFileTypes = formatters.mapTo.fileTypes formatter;
         in
         chadLib.attrsets.generate formatterFileTypes (fileType: {
-          ${fileType} = [formatterName];
+          ${fileType} = [ formatterName ];
         })
       );
     };

@@ -18,14 +18,13 @@ in
 pkgs.symlinkJoin {
   name = "nix-chad-vale";
   nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
-  paths =
-    [
-      pkgs.vale
-      valeConfig
-    ]
-    ++ (chadLib.core.map (
-      styleName: styles.${styleName}
-    ) enabledStyleNames);
+  paths = [
+    pkgs.vale
+    valeConfig
+  ]
+  ++ (chadLib.core.map (
+    styleName: styles.${styleName}
+  ) enabledStyleNames);
   postBuild = ''
     wrapProgram "$out/bin/vale" \
       --add-flags "--config=$out/${valeConfigFilePath}" \
