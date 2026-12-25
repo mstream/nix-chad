@@ -56,27 +56,30 @@ let
       plistlib.dump(plist, f)
   '';
 
+  # Refreshed with every activation, so the changes made to the system
+  # certificates are picked up. The previous bundle is kept on failure.
   copySystemCertificatesToNixBashScriptSource = ''
-    if [ ! -f ${cfg.sslCertFilePath} ]; then
-      tmp_dir=$(mktemp -d)
-
-      security export \
+    echo "updating certificates used by Nix..." >&2
+    certs_dir=$(mktemp -d)
+    if /usr/bin/security export \
+      -t certs \
+      -f pemseq \
+      -k /System/Library/Keychains/SystemRootCertificates.keychain \
+      -o "$certs_dir/root.pem" \
+      && /usr/bin/security export \
         -t certs \
         -f pemseq \
         -k /Library/Keychains/System.keychain \
-        -o "$tmp_dir/certs-system.pem"
-
-      security export \
-        -t certs \
-        -f pemseq \
-        -k /System/Library/Keychains/SystemRootCertificates.keychain \
-        -o "$tmp_dir/certs-root.pem"
-
-      cat "$tmp_dir/certs-root.pem" "$tmp_dir/certs-system.pem" \
-        > "$tmp_dir/ca_cert.pem"
-
-      sudo mv "$tmp_dir/ca_cert.pem" ${cfg.sslCertFilePath}
+        -o "$certs_dir/system.pem" \
+      && [ -s "$certs_dir/root.pem" ]; then
+      cat "$certs_dir/root.pem" "$certs_dir/system.pem" \
+        > "${cfg.sslCertFilePath}.new"
+      chmod 644 "${cfg.sslCertFilePath}.new"
+      mv "${cfg.sslCertFilePath}.new" "${cfg.sslCertFilePath}"
+    else
+      echo "warning: could not export the system certificates" >&2
     fi
+    rm -rf "$certs_dir"
   '';
 
   updateAppleSymbolicHotKeysBashScriptSource = ''
