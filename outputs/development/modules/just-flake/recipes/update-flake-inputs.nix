@@ -12,9 +12,6 @@
     FLAKE_PARTS=$({{call_recipe}} get-commit-id hercules-ci/flake-parts main)
     export FLAKE_PARTS
 
-    FLAKE_UTILS=$({{call_recipe}} get-commit-id numtide/flake-utils main)
-    export FLAKE_UTILS
-
     HOME_MANAGER=$({{call_recipe}} get-commit-id nix-community/home-manager release-${nixOsVersion})
     export HOME_MANAGER
 
@@ -36,9 +33,6 @@
     NIXPKGS=$({{call_recipe}} get-commit-id NixOS/nixpkgs nixos-${nixOsVersion})
     export NIXPKGS
 
-    NIXOS="${nixOsVersion}"
-    export NIXOS
-
     NIXVIM=$({{call_recipe}} get-commit-id nix-community/nixvim nixos-${nixOsVersion})
     export NIXVIM
 
@@ -56,6 +50,5 @@
 
     {{call_recipe}} apply-template "/" "flake" "nix" "nix flake lock" 
     {{call_recipe}} apply-template "/outputs/development" "flake" "nix" "nix flake lock"
-    {{call_recipe}} apply-template "/outputs/public" "flake" "nix" "nix flake lock"
   '';
 }

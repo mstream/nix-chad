@@ -4,14 +4,13 @@
 
 ### Choosing version
 
-Since this project uses flake-parts partitions module, flake inputs
-are stored separately per each partition. This introduces possibility
-of using different versions of inputs when evaluating different 
-flake output attributes. This is possible even when inputs share a 
-reference to the same branch. This is because commit revision is being
-resolved and stored in the repo at the time of running `nix flake lock`
-command, and this may happen at different times. In order to guarantee
-that they share the same versions, use these rules: 
+Inputs which are needed to build a system are defined in the root flake,
+so that users can override them. Inputs which are needed only to develop
+this project are defined in the `development` partition, so that users
+do not have to fetch them.
+
+Some inputs, like `nixpkgs`, have to be defined in both places. In order
+to guarantee that they share the same versions, use these rules:
 
 1. If the input repository uses tags - use them.
 1. If the input repository does not use tags - use commit hashes.

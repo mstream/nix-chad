@@ -1,36 +1,29 @@
-inputs@{
-  flake-parts,
-  flake-utils,
-  nixpkgs,
-  yants,
-  ...
-}:
-nixosVersion:
-let
-  ciSystems = with flake-utils.lib.system; [
-    aarch64-darwin
-    x86_64-linux
+{ inputs, ... }:
+{
+  debug = false;
+
+  imports = [
+    inputs.flake-parts.flakeModules.partitions
+    ./chad-lib.nix
+    ./public
   ];
 
-  chadLibBundle = import ../lib { inherit nixpkgs yants; };
-  chadLib = chadLibBundle.implementation;
-
-  partitions = import ./partitions.nix { inherit chadLib; };
-
-  args = {
-    inherit inputs;
-    specialArgs = { inherit chadLib chadLibBundle nixosVersion; };
+  # Keeps the development inputs away from the users of this flake.
+  partitionedAttrs = {
+    checks = "development";
+    devShells = "development";
+    formatter = "development";
+    packages = "development";
+    tests = "development";
   };
 
-  module = import ./mk-module.nix {
-    inherit
-      chadLib
-      ciSystems
-      flake-parts
-      partitions
-      ;
-
-    debug = false;
+  partitions.development = {
+    extraInputsFlake = ./development;
+    module = ./development/modules;
   };
-in
-flake-parts.lib.mkFlake args module
+
+  systems = [
+    "aarch64-darwin"
+    "x86_64-linux"
+  ];
+}
