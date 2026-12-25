@@ -1,11 +1,16 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
   kms = cfg.editor.keyMappings;
-  foldModeSpecificKeymaps = chadLib.attrsets.foldlAttrs (
+  foldModeSpecificKeymaps = lib.foldlAttrs (
     acc: mode: keymaps:
     acc
-    ++ (chadLib.attrsets.mapAttrsToList (key: action: {
+    ++ (lib.mapAttrsToList (key: action: {
       inherit action key;
       mode = chadLib.constants.nvim.modes.mapTo.id mode;
     }) keymaps)
@@ -14,8 +19,7 @@ let
   # Neovim provides syntax tree based selection as default "an" and "in"
   # mappings, so these have to be remappable.
   selectionKeymaps =
-    chadLib.core.map
-      (keymap: chadLib.attrsets.merge keymap { options.remap = true; })
+    map (keymap: chadLib.attrsets.merge keymap { options.remap = true; })
       (
         with kms.categorized.select.suffixes;
         [

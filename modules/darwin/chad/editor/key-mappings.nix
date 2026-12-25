@@ -1,5 +1,6 @@
 {
   chadLib,
+  lib,
   moveDownKey,
   moveLeftKey,
   moveRightKey,
@@ -34,27 +35,27 @@ let
 
   mkUncategorizedSequenceOption =
     description: default:
-    chadLib.options.mkOption {
+    lib.mkOption {
       inherit default description;
-      type = with chadLib.types; str;
+      type = lib.types.str;
     };
 
   mkCategorizedSuffixOption =
     prefix:
     { default, description }:
-    chadLib.options.mkOption {
+    lib.mkOption {
       inherit default description;
       apply = s: "<leader>${prefix}${s}";
-      type = with chadLib.types; str;
+      type = lib.types.str;
     };
 
   mkCategorizedPrefixOption =
     prefix: description:
-    chadLib.options.mkOption {
+    lib.mkOption {
       inherit description;
       default = prefix;
       readOnly = true;
-      type = with chadLib.types; str;
+      type = lib.types.str;
       visible = false;
     };
 
@@ -65,7 +66,7 @@ let
     in
     {
       prefix = mkCategorizedPrefixOption prefix description;
-      suffixes = chadLib.core.mapAttrs (chadLib.functions.constant (
+      suffixes = lib.mapAttrs (chadLib.functions.constant (
         { description, suffix }:
         mkSuffixOption {
           inherit description;
@@ -76,7 +77,7 @@ let
   );
 
   mkUncategorizedOptionsGroup = validators.mkUncategorizedOptionsGroup (
-    chadLib.core.mapAttrs (
+    lib.mapAttrs (
       chadLib.functions.constant (
         { description, sequence }:
         mkUncategorizedSequenceOption description sequence

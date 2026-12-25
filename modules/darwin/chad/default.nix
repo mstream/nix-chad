@@ -1,28 +1,15 @@
-{
-  chadLib,
-  config,
-  lib,
-  ...
-}:
+{ lib, ... }:
 let
-  cfg = config.chad;
   universalKeyOption =
     key:
-    chadLib.options.mkOption {
+    lib.mkOption {
       default = key;
       readOnly = true;
-      type = with chadLib.types; str;
+      type = lib.types.str;
       visible = false;
     };
 in
 {
-  config = {
-    users.users."${cfg.user.name}" = {
-      inherit (cfg.user) name;
-      home = "/Users/${cfg.user.name}";
-    };
-  };
-
   imports = [
     ./browser.nix
     ./disk-space-warning.nix
@@ -38,41 +25,40 @@ in
     ./user.nix
   ];
 
-  options.chad = with chadLib.options; {
-    extraPackages = mkOption {
-      type = with chadLib.types; nullOr (functionTo (listOf package));
-      default = null;
-      example = literalExpression ''
+  options.chad = {
+    extraPackages = lib.mkOption {
+      type = with lib.types; functionTo (listOf package);
+      default = _: [ ];
+      defaultText = lib.literalExpression "_: [ ]";
+      example = lib.literalExpression ''
         pkgs: with pkgs; [ cowsay ];
       '';
       description = ''
         Additional nixpkgs packages to be accessible for the user.
       '';
     };
-    fontSize = mkOption {
-      type = with chadLib.types; int;
+    fontSize = lib.mkOption {
+      type = lib.types.int;
       default = 12;
       example = 16;
       description = ''
         A desired font size in tools that have means to set it fixed.
       '';
     };
-    initialSetup = mkOption {
+    initialSetup = lib.mkOption {
       default = false;
       description = ''
         Should be enabled when the switch is run for the first time
       '';
-      type = with chadLib.types; bool;
-      readOnly = false;
-      visible = true;
+      type = lib.types.bool;
     };
     moveDownKey = universalKeyOption "j";
     moveLeftKey = universalKeyOption "h";
     moveRightKey = universalKeyOption "l";
     moveUpKey = universalKeyOption "k";
-    nixpkgsReleaseVersion = mkOption {
+    nixpkgsReleaseVersion = lib.mkOption {
       default = lib.trivial.release;
-      type = with chadLib.types; str;
+      type = lib.types.str;
       readOnly = true;
       visible = false;
       example = "24.05";
@@ -81,9 +67,9 @@ in
     scrollUpKey = universalKeyOption "u";
     selectNextKey = universalKeyOption "n";
     selectPreviousKey = universalKeyOption "p";
-    sslCertFilePath = mkOption {
+    sslCertFilePath = lib.mkOption {
       default = "/etc/nix/ca_cert.pem";
-      type = with chadLib.types; str;
+      type = lib.types.str;
       readOnly = true;
       visible = false;
       example = "/etc/ssl/certs/ca-certificates.crt";

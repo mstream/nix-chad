@@ -1,4 +1,5 @@
 {
+  lib,
   osConfig,
   pkgs,
   ...
@@ -21,50 +22,36 @@ let
       tree
       unixtools.watch
     ]
-    ++ (if cfg.software.openSourceOnly then [ ] else proprietaryPackages);
-  customPackages =
-    if cfg.extraPackages == null then [ ] else cfg.extraPackages pkgs;
-  userDefinedDirectories =
-    (builtins.foldl'
-      (acc: dir: {
-        idx = acc.idx + 1;
-        result = acc.result // {
-          "homeDirectory${builtins.toString acc.idx}" = {
-            recursive = true;
-            target = "${dir}/.keep";
-            text = "";
-          };
-        };
-      })
-      {
-        idx = 0;
-        result = { };
+    ++ lib.optionals (!cfg.software.openSourceOnly) proprietaryPackages;
+  userDefinedDirectories = lib.listToAttrs (
+    lib.imap0 (
+      idx: dir:
+      lib.nameValuePair "homeDirectory${toString idx}" {
+        recursive = true;
+        target = "${dir}/.keep";
+        text = "";
       }
-      cfg.user.homeDirectories
-    ).result;
+    ) cfg.user.homeDirectories
+  );
 
-  gnupgDirectories =
-    if cfg.gpg.defaultKey == null then
-      { }
-    else
-      {
-        gnupgGpgAgent = {
-          recursive = true;
-          target = ".gnupg/gpg-agent.conf";
-          text = ''
-            enable-ssh-support
-            default-cache-ttl 60
-            max-cache-ttl 120
-          '';
-        };
-        gnupgSshControl = {
-          recursive = true;
-          target = ".gnupg/sshcontrol";
-          text = ''
-            ${cfg.gpg.defaultKey}
-          '';
-        };
-      };
+  gnupgDirectories = lib.optionalAttrs (cfg.gpg.defaultKey != null) {
+    gnupgGpgAgent = {
+      recursive = true;
+      target = ".gnupg/gpg-agent.conf";
+      text = ''
+        enable-ssh-support
+        default-cache-ttl 60
+        max-cache-ttl 120
+      '';
+    };
+    gnupgSshControl = {
+      recursive = true;
+      target = ".gnupg/sshcontrol";
+      text = ''
+        ${cfg.gpg.defaultKey}
+      '';
+    };
+  };
 
   npmGlobalDirectoryPath = ".cache/npm/global";
 
@@ -78,8 +65,7 @@ let
   };
 
   homeFiles =
-    pkgs.lib.recursiveUpdate gnupgDirectories userDefinedDirectories
-    // npmFiles;
+    lib.recursiveUpdate gnupgDirectories userDefinedDirectories // npmFiles;
 in
 {
   imports = [
@@ -100,7 +86,7 @@ in
     home = {
       enableNixpkgsReleaseCheck = true;
       file = homeFiles;
-      packages = otherPackages ++ customPackages;
+      packages = otherPackages ++ cfg.extraPackages pkgs;
       sessionPath = [
         "$HOME/${npmGlobalDirectoryPath}/bin"
         "$HOME/.local/bin"

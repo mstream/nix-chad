@@ -1,6 +1,6 @@
 {
-  chadLib,
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -16,11 +16,11 @@ let
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
   };
 
-  substituterPublicKeys = chadLib.core.attrValues substitutersInfo;
+  substituterPublicKeys = lib.attrValues substitutersInfo;
 
-  substituterUrls = chadLib.lists.imap1 (
-    idx: url: "${url}?priority=${chadLib.core.toString idx}"
-  ) (chadLib.core.attrNames substitutersInfo);
+  substituterUrls = lib.imap1 (
+    idx: url: "${url}?priority=${toString idx}"
+  ) (lib.attrNames substitutersInfo);
 in
 {
   config = {

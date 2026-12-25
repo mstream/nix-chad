@@ -1,15 +1,16 @@
 {
   chadLib,
   directions,
-  kms,
   keys,
+  kms,
+  lib,
   modes,
   searchOptions,
   ...
 }:
 let
   foldIntegersBetween1And9IntoAttrs = chadLib.attrsets.generate (
-    chadLib.lists.range 1 9
+    lib.range 1 9
   );
 in
 {
@@ -104,7 +105,7 @@ in
     // foldIntegersBetween1And9IntoAttrs (idx: {
       ${
         keys.bind [
-          (chadLib.core.getAttr "goToTab${(toString idx)}" kms.modal.tab.entries)
+          (lib.getAttr "goToTab${(toString idx)}" kms.modal.tab.entries)
         ]
       } =
         {

@@ -1,31 +1,30 @@
 { lib, ... }:
-with lib;
 let
-  bookmarkModule = types.addCheck (
-    types.submodule (
+  bookmarkModule = lib.types.addCheck (
+    lib.types.submodule (
       { name, ... }:
       {
         options = {
-          name = mkOption {
-            type = types.str;
+          name = lib.mkOption {
+            type = lib.types.str;
             default = name;
             description = "Bookmark name.";
           };
 
-          tags = mkOption {
-            type = types.listOf types.str;
+          tags = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
             default = [ ];
             description = "Bookmark tags.";
           };
 
-          keyword = mkOption {
-            type = types.nullOr types.str;
+          keyword = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
             default = null;
             description = "Bookmark search keyword.";
           };
 
-          url = mkOption {
-            type = types.str;
+          url = lib.mkOption {
+            type = lib.types.str;
             description = "Bookmark url, use %s for search terms.";
           };
         };
@@ -37,24 +36,24 @@ let
   ) (x: x ? "url");
 
   directoryModule =
-    types.submodule (
+    lib.types.submodule (
       { name, ... }:
       {
         options = {
-          name = mkOption {
-            type = types.str;
+          name = lib.mkOption {
+            type = lib.types.str;
             default = name;
             description = "Directory name.";
           };
 
-          bookmarks = mkOption {
-            type = types.listOf nodeModule;
+          bookmarks = lib.mkOption {
+            type = lib.types.listOf nodeModule;
             default = [ ];
             description = "Bookmarks within directory.";
           };
 
-          toolbar = mkOption {
-            type = types.bool;
+          toolbar = lib.mkOption {
+            type = lib.types.bool;
             default = false;
             description = ''
               Make this the toolbar directory. Note, this does _not_
@@ -69,15 +68,15 @@ let
       description = "directory submodule";
     };
 
-  nodeModule = types.either bookmarkModule directoryModule;
+  nodeModule = lib.types.either bookmarkModule directoryModule;
 in
 {
   options = {
     chad.browser = {
-      bookmarks = mkOption {
-        type = types.coercedTo (types.attrsOf nodeModule) builtins.attrValues (
-          types.listOf nodeModule
-        );
+      bookmarks = lib.mkOption {
+        type =
+          lib.types.coercedTo (lib.types.attrsOf nodeModule) builtins.attrValues
+            (lib.types.listOf nodeModule);
         default = [ ];
         example = [
           {
@@ -101,10 +100,11 @@ in
           Browser bookmarks.
         '';
       };
-      extraExtensions = mkOption {
-        type = types.nullOr (types.functionTo (types.listOf types.package));
-        default = null;
-        example = literalExpression ''
+      extraExtensions = lib.mkOption {
+        type = with lib.types; functionTo (listOf package);
+        default = _: [ ];
+        defaultText = lib.literalExpression "_: [ ]";
+        example = lib.literalExpression ''
           exts: with exts; [ grammarly ];
         '';
         description = ''

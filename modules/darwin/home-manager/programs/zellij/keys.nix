@@ -141,13 +141,13 @@ in
   sharedAmong =
     includedModes:
     chadLib.kdl.key {
-      args = chadLib.core.map modes.mapTo.key includedModes;
+      args = map modes.mapTo.key includedModes;
       name = modeGroups.mapTo.key modeGroups.members.sharedAmong;
     };
   sharedExcept =
     excludedModes:
     chadLib.kdl.key {
-      args = chadLib.core.map modes.mapTo.key excludedModes;
+      args = map modes.mapTo.key excludedModes;
       name = modeGroups.mapTo.key modeGroups.members.sharedExcept;
     };
   switchToMode =

@@ -1,12 +1,17 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
 in
 {
-  options = with chadLib.options; {
+  options = {
     chad.editor = {
-      extremeMeasures = mkOption {
-        type = with chadLib.types; bool;
+      extremeMeasures = lib.mkOption {
+        type = lib.types.bool;
         default = false;
         description = ''
           Make editor block repetitive actions that could be replaced
@@ -14,7 +19,7 @@ in
         '';
       };
       keyMappings = import ./key-mappings.nix {
-        inherit chadLib;
+        inherit chadLib lib;
         inherit (cfg)
           moveDownKey
           moveLeftKey
@@ -26,16 +31,16 @@ in
           selectPreviousKey
           ;
       };
-      documentWidth = mkOption {
-        type = with chadLib.types; int;
+      documentWidth = lib.mkOption {
+        type = lib.types.int;
         default = 72;
         description = ''
           Ideal maximum document's width measured in number of characters.
         '';
       };
-      lineNumbering = mkOption {
+      lineNumbering = lib.mkOption {
         type =
-          with chadLib.types;
+          with lib.types;
           enum [
             "absolute"
             "relative"
@@ -46,8 +51,8 @@ in
           Relative: line numbers counted from the current cursor position
         '';
       };
-      tabWidth = mkOption {
-        type = with chadLib.types; int;
+      tabWidth = lib.mkOption {
+        type = lib.types.int;
         default = 2;
         description = ''
           Tabulation width measured in number of characters.

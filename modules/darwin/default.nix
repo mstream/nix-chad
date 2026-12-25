@@ -26,6 +26,7 @@
     ./security.nix
     ./services
     ./system
+    ./users.nix
   ];
 
   _module.args = { inherit chadLib; };

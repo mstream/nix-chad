@@ -15,15 +15,13 @@ let
     gruvbox-dark-theme
     surfingkeys
   ];
-  customExtensions =
-    if extraExtensions == null then [ ] else extraExtensions exts;
 in
 {
   bookmarks = {
     force = true;
     settings = bookmarks;
   };
-  extensions.packages = defaultExtensions ++ customExtensions;
+  extensions.packages = defaultExtensions ++ extraExtensions exts;
   id = 0;
   isDefault = true;
   name = username;

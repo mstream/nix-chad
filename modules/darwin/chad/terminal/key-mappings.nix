@@ -1,5 +1,6 @@
 {
   chadLib,
+  lib,
   moveDownKey,
   moveLeftKey,
   moveRightKey,
@@ -25,31 +26,31 @@ let
 
   mkSequenceOption =
     description: sequence:
-    chadLib.options.mkOption {
+    lib.mkOption {
       inherit description;
       default = sequence;
       readOnly = true;
-      type = with chadLib.types; str;
+      type = lib.types.str;
       visible = false;
     };
 
   mkModalOptionGroup = validators.mkModalOptionGroup (
     description: entries: {
-      description = chadLib.options.mkOption {
+      description = lib.mkOption {
         inherit description;
         default = "";
         readOnly = true;
-        type = with chadLib.types; str;
+        type = lib.types.str;
         visible = false;
       };
-      entries = chadLib.core.mapAttrs (chadLib.functions.constant (
+      entries = lib.mapAttrs (chadLib.functions.constant (
         { description, sequence }: mkSequenceOption description sequence
       )) entries;
     }
   );
 
   foldIntegersBetween1And9IntoAttrs = chadLib.attrsets.generate (
-    chadLib.lists.range 1 9
+    lib.range 1 9
   );
 
   enterSearch = {
@@ -197,7 +198,7 @@ in
     tab = mkModalOptionGroup "Tab" tab;
   };
 
-  shared = chadLib.attrsets.mapAttrs (chadLib.functions.constant (
+  shared = lib.mapAttrs (chadLib.functions.constant (
     entry: mkSequenceOption entry.description "Alt ${entry.sequence}"
   )) pane;
 }

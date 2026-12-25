@@ -1,6 +1,7 @@
 {
   actions,
   chadLib,
+  lib,
   ...
 }:
 let
@@ -16,7 +17,7 @@ let
       alphabeticMapping =
         chadLib.attrsets.generate chadLib.constants.characters.alpha
           (alphaChar: {
-            ${chadLib.strings.toUpper alphaChar} = alphaChar;
+            ${lib.toUpper alphaChar} = alphaChar;
           });
 
       numericMapping =
@@ -49,9 +50,7 @@ in
   keyCombination =
     modifiers: otherKey:
     let
-      modifiersRep =
-        chadLib.strings.concatMapStringsSep "-" showModifierKey
-          modifiers;
+      modifiersRep = lib.concatMapStringsSep "-" showModifierKey modifiers;
       otherKeyRep = showOtherKey otherKey;
     in
     "${modifiersRep}-${otherKeyRep}";

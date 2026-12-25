@@ -1,5 +1,4 @@
 {
-  chadLib,
   config,
   lib,
   pkgs,
@@ -12,8 +11,8 @@ let
     name = "disk-space-warning";
     runtimeInputs = with pkgs; [ coreutils ];
     text = ''
-      warn_below_gb=${chadLib.core.toString cfg.diskSpaceWarning.warnBelowGB}
-      critical_below_gb=${chadLib.core.toString cfg.diskSpaceWarning.criticalBelowGB}
+      warn_below_gb=${toString cfg.diskSpaceWarning.warnBelowGB}
+      critical_below_gb=${toString cfg.diskSpaceWarning.criticalBelowGB}
       quiet_period_seconds=$((24 * 60 * 60))
       bytes_in_gb=1000000000
 
@@ -85,6 +84,16 @@ let
 in
 {
   config = lib.mkIf cfg.diskSpaceWarning.enable {
+    assertions = [
+      {
+        assertion =
+          cfg.diskSpaceWarning.criticalBelowGB < cfg.diskSpaceWarning.warnBelowGB;
+        message = ''
+          chad.diskSpaceWarning.criticalBelowGB has to be lower than
+          chad.diskSpaceWarning.warnBelowGB.
+        '';
+      }
+    ];
     launchd.user.agents.disk-space-warning = {
       serviceConfig = {
         LowPriorityIO = true;

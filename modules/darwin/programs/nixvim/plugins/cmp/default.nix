@@ -1,13 +1,14 @@
 {
   chadLib,
   config,
+  lib,
   pkgs,
   ...
 }:
 let
   cfg = config.chad;
   kms = cfg.editor.keyMappings;
-  mapping = import ./mapping.nix { inherit chadLib kms; };
+  mapping = import ./mapping.nix { inherit chadLib kms lib; };
   snippetExpandLuaFunction =
     body:
     chadLib.lua.ast.functionDefinition {
@@ -108,7 +109,7 @@ let
               record = requireLuaFunctionInvocation "cmp.config.compare";
             };
         in
-        chadLib.core.map chadLib.lua.render [
+        map chadLib.lua.render [
           (builtIn "exact")
           (builtIn "kind")
           (builtIn "offset")
@@ -123,12 +124,11 @@ let
         ];
       priority_weight = 5;
     };
-    sources = chadLib.imap0 (index: name: {
+    sources = lib.imap0 (index: name: {
       inherit name;
-      groupIndex = if chadLib.strings.hasPrefix "fuzzy" name then 2 else 1;
-      keyword_length =
-        if chadLib.strings.hasPrefix "fuzzy" name then 3 else 1;
-      priority = 100 * (chadLib.core.length sourceNames - index);
+      groupIndex = if lib.hasPrefix "fuzzy" name then 2 else 1;
+      keyword_length = if lib.hasPrefix "fuzzy" name then 3 else 1;
+      priority = 100 * (lib.length sourceNames - index);
     }) sourceNames;
     view = {
       docs.autoopen = true;

@@ -1,6 +1,7 @@
 {
   chadLib,
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -14,10 +15,10 @@ let
     timeout_ms = timeoutMs;
   };
   formatters = import ./formatters.nix {
-    inherit chadLib pkgs;
+    inherit chadLib lib pkgs;
     inherit (cfg.editor) documentWidth;
   };
-  allFormatterMembers = chadLib.core.attrValues formatters.members;
+  allFormatterMembers = lib.attrValues formatters.members;
   generateWithFormatters = chadLib.attrsets.generate allFormatterMembers;
 in
 {

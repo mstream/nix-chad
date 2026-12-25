@@ -1,6 +1,7 @@
 {
   chadLib,
   kms,
+  lib,
   ...
 }:
 let
@@ -33,7 +34,7 @@ let
     with chadLib.lua.ast;
     cmpMappingLuaFunctionInvocation [
       (customMappingActionLuaFunctionDefinition body)
-      (array (chadLib.core.map string modes))
+      (array (map string modes))
     ];
 
   actionPerModeLuaFunctionInvocation =
@@ -41,7 +42,7 @@ let
     with chadLib.lua.ast;
     cmpMappingLuaFunctionInvocation [
       (record {
-        entries = chadLib.attrsets.mapAttrs (chadLib.functions.constant customMappingActionLuaFunctionDefinition) bodyStatementsByMode;
+        entries = lib.mapAttrs (chadLib.functions.constant customMappingActionLuaFunctionDefinition) bodyStatementsByMode;
       })
     ];
 
@@ -91,7 +92,7 @@ let
   selectNextItemLuaFunctionInvocation = selectItemLuaFunctionInvocation "next";
   selectPreviousItemLuaFunctionInvocation = selectItemLuaFunctionInvocation "prev";
 in
-chadLib.core.mapAttrs (chadLib.functions.constant chadLib.lua.render) (
+lib.mapAttrs (chadLib.functions.constant chadLib.lua.render) (
   with kms.uncategorized;
   {
     ${selectNext} = actionPerModeLuaFunctionInvocation {

@@ -1,30 +1,29 @@
-{ chadLib, ... }:
+{ lib, ... }:
 let
-  keyBindingOptions = with chadLib.options; {
-    chars = mkOption {
-      type = with chadLib.types; str;
+  keyBindingOptions = {
+    chars = lib.mkOption {
+      type = lib.types.str;
       description = ''
         Substitution.
       '';
     };
-    key = mkOption {
-      type = with chadLib.types; str;
+    key = lib.mkOption {
+      type = lib.types.str;
       description = ''
         Key.
       '';
     };
-    mods = mkOption {
-      type = with chadLib.types; str;
+    mods = lib.mkOption {
+      type = lib.types.str;
       description = ''
         Modifier key(s).
       '';
     };
   };
 in
-with chadLib.options;
-mkOption {
+lib.mkOption {
   type =
-    with chadLib.types;
+    with lib.types;
     listOf (submodule {
       options = keyBindingOptions;
     });

@@ -1,4 +1,9 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
   inherit (cfg.editor) documentWidth;
@@ -10,10 +15,9 @@ let
     let
       componentsFor = sections.mapWith sectionToComponents;
     in
-    chadLib.attrsets.generate (chadLib.core.attrValues sections.members)
-      (section: {
-        ${sections.mapTo.key section} = componentsFor section;
-      });
+    chadLib.attrsets.generate (lib.attrValues sections.members) (section: {
+      ${sections.mapTo.key section} = componentsFor section;
+    });
 in
 {
   programs.nixvim.plugins.lualine = {

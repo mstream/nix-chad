@@ -1,16 +1,16 @@
-{ chadLib, ... }:
+{ lib, ... }:
 let
   windowExclusionModule = {
-    options = with chadLib.options; {
-      app = mkOption {
-        type = with chadLib.types; str;
+    options = {
+      app = lib.mkOption {
+        type = lib.types.str;
         example = "^Discord$";
         description = ''
           Regex for application name.
         '';
       };
-      title = mkOption {
-        type = with chadLib.types; str;
+      title = lib.mkOption {
+        type = lib.types.str;
         default = ".*";
         example = ".*Dialog$";
         description = ''
@@ -21,18 +21,18 @@ let
   };
 in
 {
-  options = with chadLib.options; {
+  options = {
     chad.manageWindows = {
-      enable = mkOption {
-        type = with chadLib.types; bool;
+      enable = lib.mkOption {
+        type = lib.types.bool;
         default = false;
         description = ''
           Keep windows occupy maximum available share of space on desktop.
           Uses own emulation of multiple desktops/spaces.
         '';
       };
-      exclusions = mkOption {
-        type = with chadLib.types; listOf (submodule windowExclusionModule);
+      exclusions = lib.mkOption {
+        type = with lib.types; listOf (submodule windowExclusionModule);
         default = [ ];
         example = [
           {

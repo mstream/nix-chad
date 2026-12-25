@@ -1,4 +1,9 @@
-{ chadLib, config, ... }:
+{
+  chadLib,
+  config,
+  lib,
+  ...
+}:
 let
   cfg = config.chad;
   inherit (cfg.manageWindows) enable;
@@ -17,7 +22,7 @@ let
   };
 
   genGapSizeAttrs =
-    keys: chadLib.attrsets.genAttrs keys (chadLib.functions.constant 16);
+    keys: lib.genAttrs keys (chadLib.functions.constant 16);
 in
 {
   services.aerospace = {
@@ -48,9 +53,10 @@ in
         inherit
           actions
           chadLib
+          lib
           ;
       };
-      on-window-detected = chadLib.core.map (
+      on-window-detected = map (
         { app, title }:
         {
           "if" = {
@@ -61,9 +67,7 @@ in
         }
       ) cfg.manageWindows.exclusions;
       # Keep in sync with the workspaces used in ./binding
-      persistent-workspaces = chadLib.core.map chadLib.core.toString (
-        chadLib.lists.range 1 9
-      );
+      persistent-workspaces = map toString (lib.range 1 9);
     };
   };
 }

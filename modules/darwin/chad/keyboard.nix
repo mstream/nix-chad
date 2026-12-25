@@ -1,8 +1,8 @@
-{ chadLib, ... }:
+{ chadLib, lib, ... }:
 let
   keyCombinationSpecModule = {
-    options = with chadLib.options; {
-      modifierKeys = mkOption {
+    options = {
+      modifierKeys = lib.mkOption {
         description = ''
           A list of modifier keys.
         '';
@@ -12,21 +12,19 @@ let
         ];
         readOnly = true;
         type =
-          with chadLib.types;
-          listOf (
-            enum (chadLib.core.attrValues chadLib.constants.keys.modifiers.members)
-          );
+          with lib.types;
+          listOf (enum (lib.attrValues chadLib.constants.keys.modifiers.members));
         visible = true;
       };
-      otherKey = mkOption {
+      otherKey = lib.mkOption {
         description = ''
           A non-modifier key.
         '';
         example = chadLib.constants.keys.others.members."S";
         readOnly = true;
         type =
-          with chadLib.types;
-          enum (chadLib.core.attrValues chadLib.constants.keys.others.members);
+          with lib.types;
+          enum (lib.attrValues chadLib.constants.keys.others.members);
         visible = true;
       };
     };
@@ -43,35 +41,35 @@ let
   };
 in
 {
-  options.chad.keyboard = with chadLib.options; {
-    disableKeyRepeat = mkOption {
+  options.chad.keyboard = {
+    disableKeyRepeat = lib.mkOption {
       default = true;
       description = ''
         Holding keys does not make characters being typed repeatedly.
       '';
-      type = with chadLib.types; bool;
+      type = lib.types.bool;
     };
-    remapCapsLock = mkOption {
+    remapCapsLock = lib.mkOption {
       default = true;
       description = ''
         Treat Caps Lock key as Escape key.
       '';
-      type = with chadLib.types; bool;
+      type = lib.types.bool;
     };
-    remapLeftArrow = mkOption {
+    remapLeftArrow = lib.mkOption {
       default = false;
       description = ''
         Treat Left Arrow key as Right Control key.
       '';
-      type = with chadLib.types; bool;
+      type = lib.types.bool;
     };
-    shortcuts = mkOption {
+    shortcuts = lib.mkOption {
       default = enabledShortcuts;
       description = ''
         A set of macOS desktop-level shortcuts.
       '';
       readOnly = true;
-      type = with chadLib.types; attrsOf (submodule keyCombinationSpecModule);
+      type = with lib.types; attrsOf (submodule keyCombinationSpecModule);
       visible = true;
     };
   };

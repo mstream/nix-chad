@@ -1,10 +1,10 @@
-{ chadLib, ... }:
+{ lib, ... }:
 {
-  options = with chadLib.options; {
+  options = {
     chad.docker = {
       cleanUp = {
-        enable = mkOption {
-          type = with chadLib.types; bool;
+        enable = lib.mkOption {
+          type = lib.types.bool;
           default = true;
           description = ''
             Periodically remove unused Docker data from the default Colima

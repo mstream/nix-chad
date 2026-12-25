@@ -1,17 +1,16 @@
 { lib, ... }:
-with lib;
 {
   options = {
     chad.user = {
-      email = mkOption {
-        type = types.str;
+      email = lib.mkOption {
+        type = lib.types.str;
         example = "bob@example.com";
         description = ''
           User's e-mail address.
         '';
       };
-      homeDirectories = mkOption {
-        type = types.listOf types.str;
+      homeDirectories = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
         default = [ ];
         example = [
           "Development/exercises"
@@ -25,8 +24,8 @@ with lib;
           directories.
         '';
       };
-      name = mkOption {
-        type = types.str;
+      name = lib.mkOption {
+        type = lib.types.str;
         example = "bob";
         description = ''
           User's name.
