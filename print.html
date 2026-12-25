@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ace4daae.js";
+            window.path_to_searchindex_js = "searchindex-98e3f63e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-d1bb818c.js"></script>
@@ -1501,14 +1501,12 @@ string</p>
 <h1 id="for-developers"><a class="header" href="#for-developers">For Developers</a></h1>
 <h2 id="flake-inputs"><a class="header" href="#flake-inputs">Flake inputs</a></h2>
 <h3 id="choosing-version"><a class="header" href="#choosing-version">Choosing version</a></h3>
-<p>Since this project uses flake-parts partitions module, flake inputs
-are stored separately per each partition. This introduces possibility
-of using different versions of inputs when evaluating different
-flake output attributes. This is possible even when inputs share a
-reference to the same branch. This is because commit revision is being
-resolved and stored in the repo at the time of running <code>nix flake lock</code>
-command, and this may happen at different times. In order to guarantee
-that they share the same versions, use these rules:</p>
+<p>Inputs which are needed to build a system are defined in the root flake,
+so that users can override them. Inputs which are needed only to develop
+this project are defined in the <code>development</code> partition, so that users
+do not have to fetch them.</p>
+<p>Some inputs, like <code>nixpkgs</code>, have to be defined in both places. In order
+to guarantee that they share the same versions, use these rules:</p>
 <ol>
 <li>If the input repository uses tags - use them.</li>
 <li>If the input repository does not use tags - use commit hashes.</li>
