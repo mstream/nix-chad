@@ -1,38 +1,46 @@
 {
+  chadLib,
   groups,
   nixBuildCommand,
   ...
 }:
-
+let
+  evaluateCommand = chadLib.nixCli.runCommand {
+    command = "eval --raw --show-trace .#{{conf_attr}}.drvPath";
+  };
+in
 {
   comment = "Run tests using example nix-chad setups.";
   groups = with groups.members; [
     test
   ];
   script = ''
-    if [[ "{{ci}}" = "true" ]]; then
-      echo "CI runs on Linux machines as MacOS ones are 10 times as expensive."
-      echo "Therefore, this suite of test will be executed only from development machine."
-      echo "Skipping integration tests..."
-      exit 0
-    fi
+    function check_configuration() {
+      if [[ "{{ci}}" = "true" ]]; then
+        # CI runs on Linux machines as MacOS ones are 10 times as expensive.
+        # They can't build the systems, but they can evaluate them.
+        ${evaluateCommand}
+      else
+        ${nixBuildCommand ".#{{conf_attr}}"}
+      fi
+    }
 
     cd "{{repo_root}}/examples/minimal"
     nix flake update
-    ${nixBuildCommand ".#{{conf_attr}}"}
+    check_configuration
 
     cd "{{repo_root}}/examples/custom"
     nix flake update
-    ${nixBuildCommand ".#{{conf_attr}}"}
+    check_configuration
 
     cd "{{repo_root}}/examples/module"
     nix flake update
-    ${nixBuildCommand ".#{{conf_attr}}"}
+    check_configuration
 
     cd "$(mktemp -d)"
     nix flake init --template "{{repo_root}}"
     sed "s%github:{{github_repo}}/main%git+file:{{repo_root}}?shallow=1%g" flake.nix >tmp.nix && mv tmp.nix flake.nix
     nix flake update
-    ${nixBuildCommand ".#{{conf_attr}}"}
+    check_configuration
   '';
 }

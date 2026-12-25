@@ -9,8 +9,8 @@ chadLib.enum.create {
   mappings = {
     config = {
       dhall = {
+        args = [ "format" ];
         command = lib.getExe pkgs.dhall;
-        stdin = false;
       };
       googleJavaFormat = {
         command = lib.getExe pkgs.google-java-format;
