@@ -3,7 +3,7 @@
     enable = true;
     enableGitIntegration = true;
     options = {
-      syntax-theme = "GitHub";
+      syntax-theme = "gruvbox-dark";
       line-numbers = true;
     };
   };
