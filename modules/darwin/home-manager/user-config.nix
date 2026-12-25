@@ -71,6 +71,7 @@ in
   imports = [
     ./programs/alacritty
     ./programs/bat
+    ./programs/delta
     ./programs/direnv
     ./programs/firefox
     ./programs/git

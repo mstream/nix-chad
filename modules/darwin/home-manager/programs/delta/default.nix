@@ -1,5 +1,5 @@
-_: {
-  programs.delta = {
+{ chadLib, ... }: {
+  programs.delta = chadLib.modules.mkOverridable {
     enable = true;
     enableGitIntegration = true;
     options = {
