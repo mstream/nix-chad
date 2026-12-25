@@ -56,14 +56,14 @@ Additional Firefox extensions to be installed for the user\.
 
 
 *Type:*
-null or (function that evaluates to a(n) list of package)
+function that evaluates to a(n) list of package
 
 
 
 *Default:*
 
 ```nix
-null
+_: [ ]
 ```
 
 
@@ -1486,14 +1486,14 @@ Additional nixpkgs packages to be accessible for the user\.
 
 
 *Type:*
-null or (function that evaluates to a(n) list of package)
+function that evaluates to a(n) list of package
 
 
 
 *Default:*
 
 ```nix
-null
+_: [ ]
 ```
 
 
