@@ -75,6 +75,9 @@ After any change to configuration, run from the directory where
 nix run .#switch
 ```
 
+If the new version requires any manual steps on your machine, they are
+printed at the end as migration notes.
+
 #### Warning
 
 While it is easy to roll back unwanted/broken configuration by either
