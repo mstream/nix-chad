@@ -30,6 +30,7 @@ let
   lists = import ./lists mergedLib;
   lua = import ./lua mergedLib;
   markdown = import ./markdown mergedLib;
+  modules = import ./modules mergedLib;
   nixCli = import ./nix-cli mergedLib;
   shortcuts = import ./shortcuts mergedLib;
   strings = import ./strings mergedLib;
@@ -45,6 +46,7 @@ let
       lists
       lua
       markdown
+      modules
       nixCli
       shortcuts
       strings

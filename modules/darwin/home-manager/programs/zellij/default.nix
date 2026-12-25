@@ -117,7 +117,7 @@ let
   };
 in
 {
-  programs.zellij = {
+  programs.zellij = chadLib.modules.mkOverridable {
     enable = true;
     enableBashIntegration = false;
     enableFishIntegration = false;

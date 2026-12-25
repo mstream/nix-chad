@@ -6,34 +6,29 @@
   ...
 }:
 let
-  makeChadOutputs =
-    { config, system }:
-    {
-      apps.${system}.switch = {
-        type = "app";
-        program = chadLib.meta.getExe (
-          import ./packages/switch {
-            inherit system;
-            pkgs = import inputs.nixpkgs { inherit system; };
-            userName = config.user.name;
-          }
-        );
-      };
+  system = "aarch64-darwin";
 
-      darwinConfigurations.macbook.${system} =
-        inputs.nix-darwin.lib.darwinSystem
-          {
-            modules = [
-              self.darwinModules.default
-              {
-                chad = config;
-                nixpkgs.hostPlatform = system;
-              }
-            ];
-          };
+  makeChadOutputs = config: {
+    apps.${system}.switch = {
+      type = "app";
+      program = chadLib.meta.getExe (
+        import ./packages/switch {
+          pkgs = import inputs.nixpkgs { inherit system; };
+          userName = config.user.name;
+        }
+      );
     };
 
-  supportedDarwinSystems = [ "aarch64-darwin" ];
+    darwinConfigurations.macbook = inputs.nix-darwin.lib.darwinSystem {
+      modules = [
+        self.darwinModules.default
+        {
+          chad = config;
+          nixpkgs.hostPlatform = system;
+        }
+      ];
+    };
+  };
 in
 {
   imports = [ inputs.nix-darwin.flakeModules.default ];
@@ -43,11 +38,7 @@ in
       flake-parts-lib.importApply ../../modules/darwin
         { inherit chadLib inputs; };
 
-    lib.chad =
-      config:
-      chadLib.attrsets.generate supportedDarwinSystems (
-        system: makeChadOutputs { inherit config system; }
-      );
+    lib.chad = makeChadOutputs;
 
     templates.default = {
       description = "A default template";

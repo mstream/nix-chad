@@ -1,5 +1,5 @@
-_: {
-  programs.direnv = {
+{ chadLib, ... }: {
+  programs.direnv = chadLib.modules.mkOverridable {
     config = { };
     enable = true;
     enableZshIntegration = true;

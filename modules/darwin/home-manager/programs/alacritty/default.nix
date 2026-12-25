@@ -1,4 +1,9 @@
-{ osConfig, ... }:
+{
+  chadLib,
+  lib,
+  osConfig,
+  ...
+}:
 let
   cfg = osConfig.chad;
   fontConfig = style: {
@@ -7,7 +12,7 @@ let
   };
 in
 {
-  programs.alacritty = {
+  programs.alacritty = chadLib.modules.mkOverridable {
     enable = true;
     settings = {
       colors = {
@@ -60,7 +65,8 @@ in
         osc52 = "OnlyCopy";
         shell = {
           program = "zsh";
-          args = [
+          # A single command, so it does not make sense to extend it
+          args = lib.mkDefault [
             "-l"
             "-c"
             "zellij attach --index 0 || zellij"

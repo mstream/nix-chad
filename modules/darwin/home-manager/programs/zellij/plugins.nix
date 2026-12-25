@@ -10,7 +10,7 @@ in
 {
   ${keys.welcomeScreen} = {
     _props = {
-      localtion = locations.sessionManager;
+      location = locations.sessionManager;
     };
     welcome_screen = false;
   };

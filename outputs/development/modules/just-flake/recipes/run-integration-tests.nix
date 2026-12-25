@@ -27,7 +27,7 @@
 
     cd "{{repo_root}}/examples/module"
     nix flake update
-    ${nixBuildCommand ".#darwinConfigurations.macbook.system"}
+    ${nixBuildCommand ".#{{conf_attr}}"}
 
     cd "$(mktemp -d)"
     nix flake init --template "{{repo_root}}"

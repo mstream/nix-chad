@@ -1,4 +1,9 @@
-{ osConfig, pkgs, ... }:
+{
+  chadLib,
+  osConfig,
+  pkgs,
+  ...
+}:
 let
   cfg = osConfig.chad;
   username = cfg.user.name;
@@ -9,7 +14,7 @@ let
   };
 in
 {
-  programs.firefox = {
+  programs.firefox = chadLib.modules.mkOverridable {
     # On macOS 27+, Firefox builds not signed by Mozilla cannot access the
     # default "Firefox" directory.
     configPath = "Library/Application Support/org.nixos.firefox";

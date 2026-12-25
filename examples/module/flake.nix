@@ -20,6 +20,8 @@
                 name = "bob";
               };
               environment.systemPackages = [ pkgs.cowsay ];
+              home-manager.users.bob.programs.git.settings.init.defaultBranch =
+                "main";
               networking.hostName = "macbook";
               nixpkgs.hostPlatform = "aarch64-darwin";
               system.defaults.dock.orientation = "left";

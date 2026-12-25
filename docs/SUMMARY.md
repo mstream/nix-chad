@@ -19,6 +19,7 @@
     - [lists manipulation (lists)](for-developers/chad-library/lists.md)
     - [lua code generation helpers (lua)](for-developers/chad-library/lua.md)
     - [markdown code generation helpers (markdown)](for-developers/chad-library/markdown.md)
+    - [module system helpers (modules)](for-developers/chad-library/modules.md)
     - [nix CLI bash command generation helpers (nixCli)](for-developers/chad-library/nix-cli.md)
     - [macOS keyboard shortcuts configuration support (shortcuts)](for-developers/chad-library/shortcuts.md)
     - [strings manipulation (strings)](for-developers/chad-library/strings.md)

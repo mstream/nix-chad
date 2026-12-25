@@ -1,6 +1,5 @@
 {
   pkgs,
-  system,
   userName,
   ...
 }:
@@ -17,7 +16,7 @@ let
     set -x
 
     function apply_configuration() {
-      local CONFIGURATION=".#macbook.${system}"
+      local CONFIGURATION=".#macbook"
 
       sudo ./result/sw/bin/darwin-rebuild switch \
         --flake "$CONFIGURATION" \
@@ -26,7 +25,7 @@ let
     }
 
     function build_configuration() {
-      local INSTALLABLE=".#darwinConfigurations.macbook.${system}.system"
+      local INSTALLABLE=".#darwinConfigurations.macbook.system"
       nix build \
         --experimental-features 'nix-command flakes' \
         --print-build-logs \

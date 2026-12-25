@@ -75,7 +75,7 @@ chadLib.enum.create {
       prettier = "prettier";
       pursTidy = "purs-tidy";
       ruff = "ruff";
-      shfmt = "shftmt";
+      shfmt = "shfmt";
     };
   };
 
