@@ -1662,6 +1662,137 @@ string
 
 
 
+## chad\.git\.extraSettings
+
+
+
+Additional Git settings\.
+
+
+
+*Type:*
+attribute set of attribute set of anything
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  pull = {
+    rebase = true;
+  };
+}
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/git\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix)
+
+
+
+## chad\.git\.repositorySettings
+
+
+
+Git settings for selected repositories\. They take precedence over
+the ones used everywhere, but not over the ones set inside of a
+repository\.
+
+
+
+*Type:*
+list of (submodule)
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+
+
+*Example:*
+
+```nix
+[
+  {
+    repositoryUrls = [
+      "git@github.com:somecompany/**"
+      "https://github.com/somecompany/**"
+    ];
+    settings = {
+      commit = {
+        gpgSign = true;
+      };
+    };
+  }
+]
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/git\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix)
+
+
+
+## chad\.git\.repositorySettings\.\*\.repositoryUrls
+
+
+
+Patterns of Git repository URLs\. It is enough for one of them to
+match any of the remotes\. They are case sensitive\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/git\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix)
+
+
+
+## chad\.git\.repositorySettings\.\*\.settings
+
+
+
+Git settings of the matching repositories\.
+
+
+
+*Type:*
+attribute set of attribute set of anything
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/git\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix)
+
+
+
 ## chad\.gpg\.defaultKey
 
 
