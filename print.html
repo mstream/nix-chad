@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-374c2bf4.js";
+            window.path_to_searchindex_js = "searchindex-e39bc7ee.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -1066,6 +1066,75 @@ string</p>
 <p>Key.</p>
 <p><em>Type:</em>
 string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix">&lt;nix-chad/modules/darwin/chad/git.nix&gt;</a></li>
+</ul>
+<h2 id="chadgitextrasettings"><a class="header" href="#chadgitextrasettings">chad.git.extraSettings</a></h2>
+<p>Additional Git settings.</p>
+<p><em>Type:</em>
+attribute set of attribute set of anything</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">{
+  pull = {
+    rebase = true;
+  };
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix">&lt;nix-chad/modules/darwin/chad/git.nix&gt;</a></li>
+</ul>
+<h2 id="chadgitrepositorysettings"><a class="header" href="#chadgitrepositorysettings">chad.git.repositorySettings</a></h2>
+<p>Git settings for selected repositories. They take precedence over
+the ones used everywhere, but not over the ones set inside of a
+repository.</p>
+<p><em>Type:</em>
+list of (submodule)</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">[
+  {
+    repositoryUrls = [
+      "git@github.com:somecompany/**"
+      "https://github.com/somecompany/**"
+    ];
+    settings = {
+      commit = {
+        gpgSign = true;
+      };
+    };
+  }
+]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix">&lt;nix-chad/modules/darwin/chad/git.nix&gt;</a></li>
+</ul>
+<h2 id="chadgitrepositorysettingsrepositoryurls"><a class="header" href="#chadgitrepositorysettingsrepositoryurls">chad.git.repositorySettings.*.repositoryUrls</a></h2>
+<p>Patterns of Git repository URLs. It is enough for one of them to
+match any of the remotes. They are case sensitive.</p>
+<p><em>Type:</em>
+list of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix">&lt;nix-chad/modules/darwin/chad/git.nix&gt;</a></li>
+</ul>
+<h2 id="chadgitrepositorysettingssettings"><a class="header" href="#chadgitrepositorysettingssettings">chad.git.repositorySettings.*.settings</a></h2>
+<p>Git settings of the matching repositories.</p>
+<p><em>Type:</em>
+attribute set of attribute set of anything</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix">&lt;nix-chad/modules/darwin/chad/git.nix&gt;</a></li>
