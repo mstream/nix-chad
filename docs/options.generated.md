@@ -2057,6 +2057,46 @@ true
 
 
 
+## chad\.ssh\.hosts
+
+
+
+SSH client configuration of hosts\. Attribute names are host
+patterns and values are options described in the manual of
+ssh_config\.
+Private keys are not managed and have to be provided manually\.
+
+
+
+*Type:*
+attribute set of attribute set of anything
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  "*.example.com" = {
+    IdentityFile = "~/.ssh/work_id_rsa";
+    User = "bob";
+  };
+}
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/ssh\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/ssh.nix)
+
+
+
 ## chad\.terminal\.abbreviations\.enable
 
 
@@ -2114,6 +2154,81 @@ attribute set of string
 {
   gco = "git checkout";
   l = "less";
+}
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/terminal>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal)
+
+
+
+## chad\.terminal\.bashInitExtra
+
+
+
+Additional initialization for interactive Bash sessions\.
+
+
+
+*Type:*
+strings concatenated with “\\n”
+
+
+
+*Default:*
+
+```nix
+""
+```
+
+
+
+*Example:*
+
+```nix
+''
+  export VAR1=val1
+  export VAR2=val2
+''
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/terminal>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal)
+
+
+
+## chad\.terminal\.directoryVariables
+
+
+
+Environment variables which are set only inside of the given
+directories, including all the directories below\. Paths are
+relative to the home directory of the user\.
+They are set with direnv, before the \.envrc file of a project, so
+it can override them\.
+
+
+
+*Type:*
+attribute set of attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  "Development/projects/work" = {
+    DOCKER_DEFAULT_PLATFORM = "linux/amd64";
+  };
 }
 ```
 
@@ -2202,6 +2317,35 @@ Modifier key(s)\.
 
 *Type:*
 string
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/terminal>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal)
+
+
+
+## chad\.terminal\.warnAboutShadowedBinaries
+
+
+
+Programs provided by Nix take precedence over the ones installed
+in other ways, for example with Homebrew\. When enabled, a new
+shell session lists the programs which are ignored because of
+that, but only if the list has changed since the last time\.
+The list can be displayed at any time with the
+“shadowed-binaries” command\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+true
+```
 
 *Declared by:*
  - [\<nix-chad/modules/darwin/chad/terminal>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal)

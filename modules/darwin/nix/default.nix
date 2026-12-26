@@ -24,6 +24,9 @@ in
 {
   config = {
     nix = {
+      # Flakes are used instead. <nixpkgs> still points to the nixpkgs used
+      # to build the system.
+      channel.enable = lib.mkDefault false;
       checkConfig = true;
       linux-builder.enable = cfg.initialSetup;
       package = pkgs.nix;

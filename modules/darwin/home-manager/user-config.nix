@@ -70,15 +70,23 @@ in
 {
   imports = [
     ./programs/alacritty
+    ./programs/awscli
+    ./programs/bash
     ./programs/bat
     ./programs/delta
     ./programs/direnv
     ./programs/firefox
+    ./programs/gh
     ./programs/git
     ./programs/gpg
+    ./programs/java
     ./programs/jq
+    ./programs/pandoc
     ./programs/password-store
+    ./programs/path
+    ./programs/ssh
     ./programs/vscode
+    ./programs/yt-dlp
     ./programs/zellij
     ./programs/zsh
   ];
