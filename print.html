@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-e39bc7ee.js";
+            window.path_to_searchindex_js = "searchindex-d2d19c5f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -1091,7 +1091,9 @@ attribute set of attribute set of anything</p>
 <h2 id="chadgitrepositorysettings"><a class="header" href="#chadgitrepositorysettings">chad.git.repositorySettings</a></h2>
 <p>Git settings for selected repositories. They take precedence over
 the ones used everywhere, but not over the ones set inside of a
-repository.</p>
+repository. The ones selected by a directory have a lower
+precedence than the ones selected by a URL, including alternative
+Git identities.</p>
 <p><em>Type:</em>
 list of (submodule)</p>
 <p><em>Default:</em></p>
@@ -1111,6 +1113,19 @@ list of (submodule)</p>
     };
   }
 ]
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix">&lt;nix-chad/modules/darwin/chad/git.nix&gt;</a></li>
+</ul>
+<h2 id="chadgitrepositorysettingsdirectories"><a class="header" href="#chadgitrepositorysettingsdirectories">chad.git.repositorySettings.*.directories</a></h2>
+<p>Directories with Git repositories, including the ones which do not
+have any remotes. Paths are relative to the home directory of the
+user.</p>
+<p><em>Type:</em>
+list of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">[ ]
 </code></pre>
 <p><em>Declared by:</em></p>
 <ul>
