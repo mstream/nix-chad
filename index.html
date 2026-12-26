@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-0ec6f87b.js";
+            window.path_to_searchindex_js = "searchindex-960730e8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -261,6 +261,19 @@ it is highly recommended to:</strong></p>
 <li>observe if initialization scripts do not produce any errors,</li>
 <li>and if so, use the previous session to fix the issues</li>
 </ul>
+<h3 id="installing-software"><a class="header" href="#installing-software">Installing software</a></h3>
+<ul>
+<li>Open Source programs which have a community maintained Nix module are
+installed and configured by default.</li>
+<li>Other Open Source programs can be added with the <code>extraPackages</code>
+option.</li>
+<li>Proprietary programs are forbidden, unless the
+<code>software.openSourceOnly</code> option is disabled.</li>
+</ul>
+<p>Programs can still be installed in other ways, for example with
+Homebrew, but the ones provided by Nix take precedence. A new shell
+session warns about programs which are ignored because of that. Run
+<code>shadowed-binaries</code> to list them at any time.</p>
 <h3 id="using-as-a-nix-darwin-module"><a class="header" href="#using-as-a-nix-darwin-module">Using as a nix-darwin module</a></h3>
 <p>If you already have a <code>nix-darwin</code> configuration, or need to change
 something that is not covered by the <code>chad</code> options, import

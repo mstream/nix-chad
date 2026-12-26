@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-0ec6f87b.js";
+            window.path_to_searchindex_js = "searchindex-960730e8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -262,6 +262,19 @@ it is highly recommended to:</strong></p>
 <li>observe if initialization scripts do not produce any errors,</li>
 <li>and if so, use the previous session to fix the issues</li>
 </ul>
+<h3 id="installing-software"><a class="header" href="#installing-software">Installing software</a></h3>
+<ul>
+<li>Open Source programs which have a community maintained Nix module are
+installed and configured by default.</li>
+<li>Other Open Source programs can be added with the <code>extraPackages</code>
+option.</li>
+<li>Proprietary programs are forbidden, unless the
+<code>software.openSourceOnly</code> option is disabled.</li>
+</ul>
+<p>Programs can still be installed in other ways, for example with
+Homebrew, but the ones provided by Nix take precedence. A new shell
+session warns about programs which are ignored because of that. Run
+<code>shadowed-binaries</code> to list them at any time.</p>
 <h3 id="using-as-a-nix-darwin-module"><a class="header" href="#using-as-a-nix-darwin-module">Using as a nix-darwin module</a></h3>
 <p>If you already have a <code>nix-darwin</code> configuration, or need to change
 something that is not covered by the <code>chad</code> options, import
@@ -1248,6 +1261,28 @@ boolean</p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/software.nix">&lt;nix-chad/modules/darwin/chad/software.nix&gt;</a></li>
 </ul>
+<h2 id="chadsshhosts"><a class="header" href="#chadsshhosts">chad.ssh.hosts</a></h2>
+<p>SSH client configuration of hosts. Attribute names are host
+patterns and values are options described in the manual of
+ssh_config.
+Private keys are not managed and have to be provided manually.</p>
+<p><em>Type:</em>
+attribute set of attribute set of anything</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">{
+  "*.example.com" = {
+    IdentityFile = "~/.ssh/work_id_rsa";
+    User = "bob";
+  };
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/ssh.nix">&lt;nix-chad/modules/darwin/chad/ssh.nix&gt;</a></li>
+</ul>
 <h2 id="chadterminalabbreviationsenable"><a class="header" href="#chadterminalabbreviationsenable">chad.terminal.abbreviations.enable</a></h2>
 <p>Enables expandable command abbreviations.</p>
 <p><em>Type:</em>
@@ -1276,6 +1311,45 @@ attribute set of string</p>
 <pre><code class="language-nix">{
   gco = "git checkout";
   l = "less";
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
+</ul>
+<h2 id="chadterminalbashinitextra"><a class="header" href="#chadterminalbashinitextra">chad.terminal.bashInitExtra</a></h2>
+<p>Additional initialization for interactive Bash sessions.</p>
+<p><em>Type:</em>
+strings concatenated with “\n”</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">""
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">''
+  export VAR1=val1
+  export VAR2=val2
+''
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
+</ul>
+<h2 id="chadterminaldirectoryvariables"><a class="header" href="#chadterminaldirectoryvariables">chad.terminal.directoryVariables</a></h2>
+<p>Environment variables which are set only inside of the given
+directories, including all the directories below. Paths are
+relative to the home directory of the user.
+They are set with direnv, before the .envrc file of a project, so
+it can override them.</p>
+<p><em>Type:</em>
+attribute set of attribute set of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">{
+  "Development/projects/work" = {
+    DOCKER_DEFAULT_PLATFORM = "linux/amd64";
+  };
 }
 </code></pre>
 <p><em>Declared by:</em></p>
@@ -1322,6 +1396,22 @@ string</p>
 <p>Modifier key(s).</p>
 <p><em>Type:</em>
 string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
+</ul>
+<h2 id="chadterminalwarnaboutshadowedbinaries"><a class="header" href="#chadterminalwarnaboutshadowedbinaries">chad.terminal.warnAboutShadowedBinaries</a></h2>
+<p>Programs provided by Nix take precedence over the ones installed
+in other ways, for example with Homebrew. When enabled, a new
+shell session lists the programs which are ignored because of
+that, but only if the list has changed since the last time.
+The list can be displayed at any time with the
+“shadowed-binaries” command.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>

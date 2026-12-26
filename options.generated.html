@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-0ec6f87b.js";
+            window.path_to_searchindex_js = "searchindex-960730e8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -1148,6 +1148,28 @@ boolean</p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/software.nix">&lt;nix-chad/modules/darwin/chad/software.nix&gt;</a></li>
 </ul>
+<h2 id="chadsshhosts"><a class="header" href="#chadsshhosts">chad.ssh.hosts</a></h2>
+<p>SSH client configuration of hosts. Attribute names are host
+patterns and values are options described in the manual of
+ssh_config.
+Private keys are not managed and have to be provided manually.</p>
+<p><em>Type:</em>
+attribute set of attribute set of anything</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">{
+  "*.example.com" = {
+    IdentityFile = "~/.ssh/work_id_rsa";
+    User = "bob";
+  };
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/ssh.nix">&lt;nix-chad/modules/darwin/chad/ssh.nix&gt;</a></li>
+</ul>
 <h2 id="chadterminalabbreviationsenable"><a class="header" href="#chadterminalabbreviationsenable">chad.terminal.abbreviations.enable</a></h2>
 <p>Enables expandable command abbreviations.</p>
 <p><em>Type:</em>
@@ -1176,6 +1198,45 @@ attribute set of string</p>
 <pre><code class="language-nix">{
   gco = "git checkout";
   l = "less";
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
+</ul>
+<h2 id="chadterminalbashinitextra"><a class="header" href="#chadterminalbashinitextra">chad.terminal.bashInitExtra</a></h2>
+<p>Additional initialization for interactive Bash sessions.</p>
+<p><em>Type:</em>
+strings concatenated with “\n”</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">""
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">''
+  export VAR1=val1
+  export VAR2=val2
+''
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
+</ul>
+<h2 id="chadterminaldirectoryvariables"><a class="header" href="#chadterminaldirectoryvariables">chad.terminal.directoryVariables</a></h2>
+<p>Environment variables which are set only inside of the given
+directories, including all the directories below. Paths are
+relative to the home directory of the user.
+They are set with direnv, before the .envrc file of a project, so
+it can override them.</p>
+<p><em>Type:</em>
+attribute set of attribute set of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">{
+  "Development/projects/work" = {
+    DOCKER_DEFAULT_PLATFORM = "linux/amd64";
+  };
 }
 </code></pre>
 <p><em>Declared by:</em></p>
@@ -1222,6 +1283,22 @@ string</p>
 <p>Modifier key(s).</p>
 <p><em>Type:</em>
 string</p>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
+</ul>
+<h2 id="chadterminalwarnaboutshadowedbinaries"><a class="header" href="#chadterminalwarnaboutshadowedbinaries">chad.terminal.warnAboutShadowedBinaries</a></h2>
+<p>Programs provided by Nix take precedence over the ones installed
+in other ways, for example with Homebrew. When enabled, a new
+shell session lists the programs which are ignored because of
+that, but only if the list has changed since the last time.
+The list can be displayed at any time with the
+“shadowed-binaries” command.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/terminal">&lt;nix-chad/modules/darwin/chad/terminal&gt;</a></li>
