@@ -18,6 +18,10 @@ in
     bash.initExtra = useSshAgent;
     gpg = chadLib.modules.mkOverridable {
       enable = cfg.gpg.defaultKey != null;
+      publicKeys = lib.optional (cfg.gpg.publicKey != null) {
+        source = cfg.gpg.publicKey;
+        trust = "ultimate";
+      };
       settings = {
         no-auto-key-retrieve = true;
         no-comments = true;

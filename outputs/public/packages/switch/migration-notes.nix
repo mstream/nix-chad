@@ -6,7 +6,12 @@
   Every note has to be printed only when it is relevant for the machine.
   Notes can be deleted once everybody is expected to have migrated.
 */
-{ pkgs, userName, ... }:
+{
+  pkgs,
+  sshKeygrips,
+  userName,
+  ...
+}:
 pkgs.writeShellApplication {
   name = "migration-notes";
   runtimeInputs = with pkgs; [
@@ -106,10 +111,39 @@ pkgs.writeShellApplication {
     EOF
     }
 
+    # 2026-12: chad.gpg.defaultKey is no longer used for SSH authentication
+    gpg_ssh_keys() {
+      local control="$HOME/.gnupg/sshcontrol"
+      local configured=" ${pkgs.lib.toUpper (toString sshKeygrips)} "
+      local keygrip
+      local source
+      source=$(readlink "$control" || true)
+      if [[ "$source" != /nix/store/*-home-manager-files/* || ! -e "$control" ]]; then
+        return
+      fi
+      while read -r keygrip _; do
+        keygrip="''${keygrip^^}"
+        if [[ ! -e "$HOME/.gnupg/private-keys-v1.d/$keygrip.key" || "$configured" == *" $keygrip "* ]]; then
+          continue
+        fi
+        cat <<EOF
+    * GPG agent does not offer one of your SSH keys anymore
+
+      Its keygrip is not in the "chad.gpg.sshKeygrips" option. The
+      "chad.gpg.defaultKey" option is used only for signing now, and
+      expects a fingerprint. To keep using the key for SSH, set:
+
+        chad.gpg.sshKeygrips = [ "$keygrip" ];
+
+    EOF
+      done <"$control"
+    }
+
     firefox_profile
     antigravity_policy
     git_hooks
     git_config_override
+    gpg_ssh_keys
     replaced_file "$HOME/.bash_profile" chad.terminal.bashInitExtra
     replaced_file "$HOME/.bashrc" chad.terminal.bashInitExtra
     replaced_file "$HOME/.profile" chad.terminal.bashInitExtra

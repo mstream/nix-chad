@@ -44,12 +44,11 @@ let
         max-cache-ttl 120
       '';
     };
-    gnupgSshControl = {
+    # Without any keys, it is left to be managed by the agent
+    gnupgSshControl = lib.mkIf (cfg.gpg.sshKeygrips != [ ]) {
       recursive = true;
       target = ".gnupg/sshcontrol";
-      text = ''
-        ${cfg.gpg.defaultKey}
-      '';
+      text = lib.concatLines cfg.gpg.sshKeygrips;
     };
   };
 
