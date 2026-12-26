@@ -11,6 +11,7 @@
     ./just-flake
     ./lint-nix.nix
     ./nix-unit.nix
+    ./order-path-test.nix
     ./tests.nix
     ./treefmt-nix.nix
   ];

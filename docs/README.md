@@ -106,6 +106,20 @@ it is highly recommended to:**
 - observe if initialization scripts do not produce any errors,
 - and if so, use the previous session to fix the issues
 
+### Installing software
+
+- Open Source programs which have a community maintained Nix module are
+  installed and configured by default.
+- Other Open Source programs can be added with the `extraPackages`
+  option.
+- Proprietary programs are forbidden, unless the
+  `software.openSourceOnly` option is disabled.
+
+Programs can still be installed in other ways, for example with
+Homebrew, but the ones provided by Nix take precedence. A new shell
+session warns about programs which are ignored because of that. Run
+`shadowed-binaries` to list them at any time.
+
 ### Using as a nix-darwin module
 
 If you already have a `nix-darwin` configuration, or need to change

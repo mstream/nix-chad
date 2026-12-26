@@ -21,6 +21,7 @@ in
     ./manage-windows.nix
     ./mouse.nix
     ./software.nix
+    ./ssh.nix
     ./terminal
     ./user.nix
   ];
