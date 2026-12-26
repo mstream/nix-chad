@@ -23,6 +23,12 @@
           bookmarks = [ ];
         };
 
+        email = {
+          # Email accounts to be used in Thunderbird.
+          # It is not installed when there are none.
+          accounts = { };
+        };
+
         # Additional fonts to be installed.
         extraFonts = pkgs: with pkgs; [ ];
 

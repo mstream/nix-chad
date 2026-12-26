@@ -1477,6 +1477,51 @@ signed integer
 
 
 
+## chad\.email\.accounts
+
+
+
+Email accounts to be used in Thunderbird, which is installed only
+when there are any\. Values are options of email accounts
+described in the manual of Home Manager\. Exactly one of the
+accounts has to be the primary one\.
+Messages are signed by default when the default GPG key is set\.
+The public key has to be imported in Thunderbird manually\.
+Passwords are not managed\. Thunderbird asks for them\.
+
+
+
+*Type:*
+attribute set of attribute set of anything
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  personal = {
+    address = "bob@gmail.com";
+    flavor = "gmail.com";
+    primary = true;
+    realName = "Bob";
+  };
+}
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/email\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/email.nix)
+
+
+
 ## chad\.extraFonts
 
 
@@ -2646,8 +2691,6 @@ string
 
 ## chad\.user\.homeDirectories
 
-
-
 A list of directories to be created in the home
 directory of the user\.
 It is up to the user to provide the contents of these
@@ -2684,6 +2727,8 @@ list of string
 
 
 ## chad\.user\.name
+
+
 
 User’s name\.
 
