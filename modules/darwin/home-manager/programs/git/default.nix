@@ -24,8 +24,17 @@ let
     }
   ) cfg.git.alternativeGitIdentities;
 
-  settingsIncludes = lib.concatMap (
-    { repositoryUrls, settings }:
+  directoryIncludes = lib.concatMap (
+    { directories, settings, ... }:
+    map (directory: {
+      # The trailing slash makes it match everything below
+      condition = "gitdir:~/${directory}/";
+      contents = settings;
+    }) directories
+  ) cfg.git.repositorySettings;
+
+  remoteIncludes = lib.concatMap (
+    { repositoryUrls, settings, ... }:
     map (
       repositoryUrl: whenRemoteMatches repositoryUrl settings
     ) repositoryUrls
@@ -59,7 +68,8 @@ in
         "*~"
         "*.swp"
       ];
-      includes = identityIncludes ++ settingsIncludes;
+      # The last one takes precedence
+      includes = directoryIncludes ++ identityIncludes ++ remoteIncludes;
     })
     { settings = cfg.git.extraSettings; }
   ];

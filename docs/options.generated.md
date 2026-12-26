@@ -1704,7 +1704,9 @@ attribute set of attribute set of anything
 
 Git settings for selected repositories\. They take precedence over
 the ones used everywhere, but not over the ones set inside of a
-repository\.
+repository\. The ones selected by a directory have a lower
+precedence than the ones selected by a URL, including alternative
+Git identities\.
 
 
 
@@ -1737,6 +1739,32 @@ list of (submodule)
     };
   }
 ]
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/git\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix)
+
+
+
+## chad\.git\.repositorySettings\.\*\.directories
+
+
+
+Directories with Git repositories, including the ones which do not
+have any remotes\. Paths are relative to the home directory of the
+user\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
 ```
 
 *Declared by:*
