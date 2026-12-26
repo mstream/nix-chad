@@ -157,10 +157,6 @@ let
     };
   };
   tab = {
-    breakPaneIntoNewTab = {
-      description = "Break the focused pane into a new tab";
-      sequence = "b";
-    };
     closeTab = {
       description = "Close the current tab";
       sequence = "x";
