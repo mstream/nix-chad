@@ -81,7 +81,6 @@ in
     ./programs/java
     ./programs/jq
     ./programs/pandoc
-    ./programs/password-store
     ./programs/path
     ./programs/ssh
     ./programs/vscode
