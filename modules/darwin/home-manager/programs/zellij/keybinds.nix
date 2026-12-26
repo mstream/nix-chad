@@ -4,13 +4,15 @@
   keys,
   kms,
   lib,
+  maxTabs,
   modes,
+  newTabArguments,
   searchOptions,
   ...
 }:
 let
-  foldIntegersBetween1And9IntoAttrs = chadLib.attrsets.generate (
-    lib.range 1 9
+  foldTabIndicesIntoAttrs = chadLib.attrsets.generate (
+    lib.range 1 maxTabs
   );
 in
 {
@@ -89,12 +91,8 @@ in
       ${keys.bind [ toggleTab ]} = {
         ${keys.toggleTab} = { };
       };
-      ${keys.bind [ breakPaneIntoNewTab ]} = {
-        ${keys.breakPane} = { };
-        ${keys.switchToMode modes.members.normal} = { };
-      };
       ${keys.bind [ newTab ]} = {
-        ${keys.newTab} = { };
+        ${keys.newTab} = newTabArguments;
         ${keys.switchToMode modes.members.normal} = { };
       };
       ${keys.bind [ closeTab ]} = {
@@ -102,7 +100,7 @@ in
         ${keys.switchToMode modes.members.normal} = { };
       };
     }
-    // foldIntegersBetween1And9IntoAttrs (idx: {
+    // foldTabIndicesIntoAttrs (idx: {
       ${
         keys.bind [
           (lib.getAttr "goToTab${(toString idx)}" kms.modal.tab.entries)

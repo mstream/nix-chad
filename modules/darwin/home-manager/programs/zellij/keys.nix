@@ -10,7 +10,6 @@
 }:
 let
   showActionValue = actions.mapWith {
-    breakPane = "BreakPane";
     closeFocus = "CloseFocus";
     closeTab = "CloseTab";
     goToTab = "GoToTab";
@@ -18,7 +17,8 @@ let
     halfPageScrollUp = "HalfPageScrollUp";
     moveFocus = "MoveFocus";
     newPane = "NewPane";
-    newTab = "NewTab";
+    # Runs a command which respects the limit of tabs
+    newTab = "Run";
     scrollDown = "ScrollDown";
     scrollUp = "ScrollUp";
     search = "Search";
@@ -61,9 +61,6 @@ in
       args = combinations;
       name = "bind";
     };
-  breakPane = chadLib.kdl.key {
-    name = showActionValue actions.members.breakPane;
-  };
   closeFocus = chadLib.kdl.key {
     name = showActionValue actions.members.closeFocus;
   };
@@ -99,6 +96,12 @@ in
   newPane = chadLib.kdl.key {
     name = showActionValue actions.members.newPane;
   };
+  menuItem =
+    label:
+    chadLib.kdl.key {
+      args = [ label ];
+      name = "item";
+    };
   newTab = chadLib.kdl.key {
     name = showActionValue actions.members.newTab;
   };

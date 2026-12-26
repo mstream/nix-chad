@@ -60,8 +60,6 @@ Toggle word match case sensitivity - c
 
 ### Tab
 
-Break the focused pane into a new tab - b
-
 Close the current tab - x
 
 Switch to tab under index of 1 - 1
