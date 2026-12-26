@@ -1,11 +1,12 @@
 {
   pkgs,
+  sshKeygrips,
   userName,
   ...
 }:
 let
   migrationNotes = import ./migration-notes.nix {
-    inherit pkgs userName;
+    inherit pkgs sshKeygrips userName;
   };
   script = ''
     set -e

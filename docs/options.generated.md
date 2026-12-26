@@ -1825,10 +1825,10 @@ attribute set of attribute set of anything
 
 
 
-An ID of a key to be used for GPG signing by default\.
+A fingerprint of a key to be used for GPG signing by default\.
 This is expected to be different for individuals\.
 The key is not part of this repository and has to be provided
-manually\.
+manually\. GPG is not configured when it is not set\.
 
 
 
@@ -1848,7 +1848,81 @@ null
 *Example:*
 
 ```nix
-"BE318F09150F6CB0724FFEC0319EE1D7FC029354"
+"0123456789ABCDEF0123456789ABCDEF01234567"
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/gpg\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/gpg.nix)
+
+
+
+## chad\.gpg\.publicKey
+
+
+
+A file with your own public key\. It is imported to the keyring
+and trusted ultimately, so do not use it for keys of other
+people\. The file is copied to the Nix store, which everybody can
+read, so it must not contain any secret keys\. Used only when the
+default key is set\.
+
+
+
+*Type:*
+null or absolute path
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+./public-key.asc
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/gpg\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/gpg.nix)
+
+
+
+## chad\.gpg\.sshKeygrips
+
+
+
+Keygrips of keys which the GPG agent offers for SSH
+authentication\. A keygrip is not the same as a fingerprint\. It
+is printed by “gpg --list-secret-keys --with-keygrip”\. Keys
+stored on smart cards do not have to be listed\. Used only when
+the default key is set\.
+
+
+
+*Type:*
+list of string matching the pattern \[0-9A-Fa-f]{40}
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+
+
+*Example:*
+
+```nix
+[
+  "BE318F09150F6CB0724FFEC0319EE1D7FC029354"
+]
 ```
 
 *Declared by:*
@@ -2610,8 +2684,6 @@ list of string
 
 
 ## chad\.user\.name
-
-
 
 User’s name\.
 

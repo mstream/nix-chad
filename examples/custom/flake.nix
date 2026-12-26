@@ -63,7 +63,8 @@
         extraPackages = pkgs: [ pkgs.cowsay ];
         fontSize = 16;
         gpg = {
-          defaultKey = "BE318F09150F6CB0724FFEC0319EE1D7FC029354";
+          defaultKey = "0123456789ABCDEF0123456789ABCDEF01234567";
+          sshKeygrips = [ "BE318F09150F6CB0724FFEC0319EE1D7FC029354" ];
         };
         keyboard = {
           disableKeyRepeat = false;

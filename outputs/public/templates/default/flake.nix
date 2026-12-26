@@ -33,12 +33,16 @@
         fontSize = 12;
 
         gpg = {
-          # An ID of a key to be used for GPG signing by default.
+          # A fingerprint of a key to be used for GPG signing by default.
           # This is expected to be different for individuals.
           # The key is not part of this repository and has to be
           # provided manually.
           # GPG is not configured when it is not set.
           defaultKey = null;
+          # A file with your own public key to be imported.
+          publicKey = null;
+          # Keygrips of keys to be used for SSH authentication.
+          sshKeygrips = [ ];
         };
 
         keyboard = {

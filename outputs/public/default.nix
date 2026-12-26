@@ -14,6 +14,7 @@ let
       program = chadLib.meta.getExe (
         import ./packages/switch {
           pkgs = import inputs.nixpkgs { inherit system; };
+          sshKeygrips = config.gpg.sshKeygrips or [ ];
           userName = config.user.name;
         }
       );
