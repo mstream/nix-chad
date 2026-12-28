@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b6ae7199.js";
+            window.path_to_searchindex_js = "searchindex-7e7e91a1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -981,11 +981,24 @@ signed integer</p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/editor">&lt;nix-chad/modules/darwin/chad/editor&gt;</a></li>
 </ul>
+<h2 id="chademailenable"><a class="header" href="#chademailenable">chad.email.enable</a></h2>
+<p>Install Thunderbird and configure email accounts in it.</p>
+<p><em>Type:</em>
+boolean</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">false
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">true
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/email.nix">&lt;nix-chad/modules/darwin/chad/email.nix&gt;</a></li>
+</ul>
 <h2 id="chademailaccounts"><a class="header" href="#chademailaccounts">chad.email.accounts</a></h2>
-<p>Email accounts to be used in Thunderbird, which is installed only
-when there are any. Values are options of email accounts
-described in the manual of Home Manager. Exactly one of the
-accounts has to be the primary one.
+<p>Email accounts to be used in Thunderbird. Values are options of
+email accounts described in the manual of Home Manager. Exactly
+one of the accounts has to be the primary one.
 Messages are signed by default when the default GPG key is set.
 The public key has to be imported in Thunderbird manually.
 Passwords are not managed. Thunderbird asks for them.</p>
