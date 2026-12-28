@@ -83,6 +83,7 @@ in
     ./programs/pandoc
     ./programs/path
     ./programs/ssh
+    ./programs/thunderbird
     ./programs/vscode
     ./programs/yt-dlp
     ./programs/zellij

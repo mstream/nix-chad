@@ -15,6 +15,7 @@ in
     ./disk-space-warning.nix
     ./docker.nix
     ./editor
+    ./email.nix
     ./git.nix
     ./gpg.nix
     ./keyboard.nix

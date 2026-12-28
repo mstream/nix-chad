@@ -59,6 +59,16 @@
           extremeMeasures = true;
           lineNumbering = "absolute";
         };
+        email = {
+          accounts = {
+            personal = {
+              address = "bob@gmail.com";
+              flavor = "gmail.com";
+              primary = true;
+              realName = "Bob";
+            };
+          };
+        };
         extraFonts = pkgs: [ pkgs.nerd-fonts.fira-code ];
         extraPackages = pkgs: [ pkgs.cowsay ];
         fontSize = 16;
