@@ -26,18 +26,23 @@ let
   };
 in
 {
-  accounts.email.accounts = lib.mapAttrs (
-    _: account:
-    lib.mkMerge [
-      (chadLib.modules.mkOverridable accountDefaults)
-      account
-    ]
-  ) cfg.email.accounts;
+  accounts.email.accounts = lib.mkIf cfg.email.enable (
+    lib.mapAttrs (
+      _: account:
+      lib.mkMerge [
+        (chadLib.modules.mkOverridable accountDefaults)
+        account
+      ]
+    ) cfg.email.accounts
+  );
 
   programs.thunderbird = chadLib.modules.mkOverridable {
-    enable = cfg.email.accounts != { };
+    inherit (cfg.email) enable;
+    # It is updated together with other Nix packages
+    policies.DisableAppUpdate = true;
     profiles.${cfg.user.name} = {
       isDefault = true;
+      settings."mailnews.start_page.enabled" = false;
       # The built-in implementation of OpenPGP can't use keys of GPG
       withExternalGnupg = signingEnabled;
     };

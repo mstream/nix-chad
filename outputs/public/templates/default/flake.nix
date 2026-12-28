@@ -25,8 +25,9 @@
 
         email = {
           # Email accounts to be used in Thunderbird.
-          # It is not installed when there are none.
           accounts = { };
+          # Install Thunderbird.
+          enable = false;
         };
 
         # Additional fonts to be installed.
