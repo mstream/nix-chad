@@ -68,6 +68,7 @@
               realName = "Bob";
             };
           };
+          enable = true;
         };
         extraFonts = pkgs: [ pkgs.nerd-fonts.fira-code ];
         extraPackages = pkgs: [ pkgs.cowsay ];
