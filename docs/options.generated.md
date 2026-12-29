@@ -124,7 +124,7 @@ positive integer, meaning >0
 *Default:*
 
 ```nix
-10
+20
 ```
 
 
@@ -132,7 +132,7 @@ positive integer, meaning >0
 *Example:*
 
 ```nix
-5
+10
 ```
 
 *Declared by:*
@@ -157,7 +157,7 @@ positive integer, meaning >0
 *Default:*
 
 ```nix
-20
+40
 ```
 
 
@@ -165,7 +165,7 @@ positive integer, meaning >0
 *Example:*
 
 ```nix
-40
+60
 ```
 
 *Declared by:*
