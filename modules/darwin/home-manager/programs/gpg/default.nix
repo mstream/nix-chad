@@ -10,7 +10,9 @@ let
   # Without a key, the SSH agent provided by macOS is used
   useSshAgent = lib.mkIf (cfg.gpg.defaultKey != null) ''
     export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
-    gpgconf --launch gpg-agent
+    # Starts the agent unless it is already running. "gpgconf --launch" does
+    # the same, but takes half a second even when there is nothing to start.
+    gpg-connect-agent --quiet /bye >/dev/null
   '';
 in
 {

@@ -1,4 +1,9 @@
 _: {
+  # Launchd starts missed jobs after waking up, when the computer is in use
+  launchd.daemons.nix-gc.serviceConfig = {
+    LowPriorityIO = true;
+    ProcessType = "Background";
+  };
   nix.gc = {
     automatic = true;
     interval = {
