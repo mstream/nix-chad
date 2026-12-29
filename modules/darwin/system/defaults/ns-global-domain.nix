@@ -50,8 +50,8 @@ in
         NSNavPanelExpandedStateForSaveMode = false;
         NSNavPanelExpandedStateForSaveMode2 = false;
         NSScrollAnimationEnabled = true;
-        NSStatusItemSelectionPadding = 6;
-        NSStatusItemSpacing = 12;
+        NSStatusItemSelectionPadding = 4;
+        NSStatusItemSpacing = 6;
         NSTableViewDefaultSizeMode = 3;
         NSTextShowsControlCharacters = false;
         NSUseAnimatedFocusRing = true;

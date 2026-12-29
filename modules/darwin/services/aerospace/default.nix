@@ -70,4 +70,9 @@ in
       persistent-workspaces = map toString (lib.range 1 9);
     };
   };
+
+  # The menu bar style is not a part of the AeroSpace configuration file.
+  system.defaults.CustomUserPreferences = lib.mkIf enable {
+    "bobko.aerospace".displayStyle = lib.mkDefault "squares";
+  };
 }

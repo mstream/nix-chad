@@ -1,11 +1,12 @@
 { lib, ... }: {
+  # Modules hidden from the menu bar remain accessible in Control Center.
   config.system.defaults.controlcenter = lib.mapAttrs (_: lib.mkDefault) {
-    AirDrop = true;
+    AirDrop = false;
     BatteryShowPercentage = false;
-    Bluetooth = true;
-    Display = true;
-    FocusModes = true;
-    NowPlaying = true;
-    Sound = true;
+    Bluetooth = false;
+    Display = false;
+    FocusModes = false;
+    NowPlaying = false;
+    Sound = false;
   };
 }
