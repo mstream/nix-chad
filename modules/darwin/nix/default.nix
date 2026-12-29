@@ -7,19 +7,15 @@
 let
   cfg = config.chad;
   inherit (pkgs.stdenv.hostPlatform) system;
+  # Used in addition to cache.nixos.org, which nix-darwin adds by default.
+  # Listing it here as well would make Nix query it twice.
   substitutersInfo = {
-    "https://cache.nixos.org" =
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
-
     "https://nix-community.cachix.org" =
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
   };
 
   substituterPublicKeys = lib.attrValues substitutersInfo;
-
-  substituterUrls = lib.imap1 (
-    idx: url: "${url}?priority=${toString idx}"
-  ) (lib.attrNames substitutersInfo);
+  substituterUrls = lib.attrNames substitutersInfo;
 in
 {
   config = {
@@ -30,21 +26,6 @@ in
       checkConfig = true;
       linux-builder.enable = cfg.initialSetup;
       package = pkgs.nix;
-      # nix-darwin adds an entry for the nixpkgs used to build the system
-      registry = {
-        nixpkgs-unstable = {
-          from = {
-            id = "nixpkgs-unstable";
-            type = "indirect";
-          };
-          to = {
-            owner = "NixOS";
-            ref = "master";
-            repo = "nixpkgs";
-            type = "github";
-          };
-        };
-      };
       settings = {
         inherit system;
         auto-optimise-store = false;
