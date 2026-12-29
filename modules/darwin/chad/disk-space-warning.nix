@@ -4,8 +4,8 @@
     chad.diskSpaceWarning = {
       criticalBelowGB = lib.mkOption {
         type = lib.types.ints.positive;
-        default = 10;
-        example = 5;
+        default = 20;
+        example = 10;
         description = ''
           Amount of free disk space, in gigabytes, below which a critical
           notification is shown, even if a regular warning has been shown
@@ -23,8 +23,8 @@
       };
       warnBelowGB = lib.mkOption {
         type = lib.types.ints.positive;
-        default = 20;
-        example = 40;
+        default = 40;
+        example = 60;
         description = ''
           Amount of free disk space, in gigabytes, below which a warning
           notification is shown.

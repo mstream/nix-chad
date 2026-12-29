@@ -17,12 +17,16 @@ let
     set -x
 
     function apply_configuration() {
-      local CONFIGURATION=".#macbook"
+      # Activates the system which has just been built. "darwin-rebuild switch"
+      # would evaluate the whole configuration again, as root does not share
+      # the evaluation cache with the user.
+      local SYSTEM
+      SYSTEM="$(readlink -f ./result)"
 
-      sudo ./result/sw/bin/darwin-rebuild switch \
-        --flake "$CONFIGURATION" \
-        --print-build-logs \
-        --show-trace
+      sudo -H "$SYSTEM/sw/bin/nix-env" \
+        --profile /nix/var/nix/profiles/system \
+        --set "$SYSTEM"
+      sudo -H "$SYSTEM/sw/bin/darwin-rebuild" activate
     }
 
     function build_configuration() {
