@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8ab37899.js";
+            window.path_to_searchindex_js = "searchindex-82336e29.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6fca2593.js"></script>
@@ -1193,6 +1193,28 @@ attribute set of attribute set of anything</p>
 <p><em>Declared by:</em></p>
 <ul>
 <li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/git.nix">&lt;nix-chad/modules/darwin/chad/git.nix&gt;</a></li>
+</ul>
+<h2 id="chadgithubaliases"><a class="header" href="#chadgithubaliases">chad.github.aliases</a></h2>
+<p>Aliases of GitHub CLI commands. Attribute names are used as
+subcommands of gh. Values are commands without the leading “gh”,
+or shell expressions when they start with “!”.
+They are also available in directories where the GH_CONFIG_DIR
+variable is set with the terminal.directoryVariables option, as
+long as it points to a directory inside of the home directory.</p>
+<p><em>Type:</em>
+attribute set of string</p>
+<p><em>Default:</em></p>
+<pre><code class="language-nix">{ }
+</code></pre>
+<p><em>Example:</em></p>
+<pre><code class="language-nix">{
+  my-issues = "issue list --assignee @me";
+  web = "!gh repo view --web \"$@\"";
+}
+</code></pre>
+<p><em>Declared by:</em></p>
+<ul>
+<li><a href="https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/github.nix">&lt;nix-chad/modules/darwin/chad/github.nix&gt;</a></li>
 </ul>
 <h2 id="chadgpgdefaultkey"><a class="header" href="#chadgpgdefaultkey">chad.gpg.defaultKey</a></h2>
 <p>A fingerprint of a key to be used for GPG signing by default.
