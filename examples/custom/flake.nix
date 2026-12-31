@@ -73,6 +73,11 @@
         extraFonts = pkgs: [ pkgs.nerd-fonts.fira-code ];
         extraPackages = pkgs: [ pkgs.cowsay ];
         fontSize = 16;
+        github = {
+          aliases = {
+            my-issues = "issue list --assignee @me";
+          };
+        };
         gpg = {
           defaultKey = "0123456789ABCDEF0123456789ABCDEF01234567";
           sshKeygrips = [ "BE318F09150F6CB0724FFEC0319EE1D7FC029354" ];

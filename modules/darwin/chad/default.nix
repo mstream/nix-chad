@@ -17,6 +17,7 @@ in
     ./editor
     ./email.nix
     ./git.nix
+    ./github.nix
     ./gpg.nix
     ./keyboard.nix
     ./manage-windows.nix

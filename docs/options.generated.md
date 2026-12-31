@@ -1897,6 +1897,46 @@ attribute set of attribute set of anything
 
 
 
+## chad\.github\.aliases
+
+
+
+Aliases of GitHub CLI commands\. Attribute names are used as
+subcommands of gh\. Values are commands without the leading “gh”,
+or shell expressions when they start with “!”\.
+They are also available in directories where the GH_CONFIG_DIR
+variable is set with the terminal\.directoryVariables option, as
+long as it points to a directory inside of the home directory\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  my-issues = "issue list --assignee @me";
+  web = "!gh repo view --web \"$@\"";
+}
+```
+
+*Declared by:*
+ - [\<nix-chad/modules/darwin/chad/github\.nix>](https://github.com/mstream/nix-chad/blob/main/modules/darwin/chad/github.nix)
+
+
+
 ## chad\.gpg\.defaultKey
 
 
@@ -2663,8 +2703,6 @@ true
 
 ## chad\.terminal\.zshInitExtra
 
-
-
 Additional initialization for ZSH sessions\.
 
 
@@ -2697,6 +2735,8 @@ strings concatenated with “\\n”
 
 
 ## chad\.user\.email
+
+
 
 User’s e-mail address\.
 
