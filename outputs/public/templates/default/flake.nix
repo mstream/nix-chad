@@ -39,6 +39,11 @@
         # A desired font size in tools that have means to set it fixed.
         fontSize = 12;
 
+        github = {
+          # Aliases of GitHub CLI commands.
+          aliases = { };
+        };
+
         gpg = {
           # A fingerprint of a key to be used for GPG signing by default.
           # This is expected to be different for individuals.
